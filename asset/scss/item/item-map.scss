@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 /**
  * Item Page Map Styles
  * Based on homepage map styling, adapted for item display pages
@@ -269,7 +271,7 @@
             }
             
             &:hover {
-            color: darken($color-accent, 10%);
+            color: color.adjust($color-accent, $lightness: -10%);
             }
             
             .arrow {

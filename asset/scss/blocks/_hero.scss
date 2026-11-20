@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 // Homepage Hero Section
 .blocks {
   position: relative;
@@ -363,7 +365,7 @@
           }
 
           &:hover {
-            background: darken($color-primary, 10%);
+            background: color.adjust($color-primary, $lightness: -10%);
           }
         }
       }
@@ -604,7 +606,7 @@
             }
 
             &:hover {
-              background: darken($color-primary, 10%);
+              background: color.adjust($color-primary, $lightness: -10%);
             }
           }
         }

@@ -5080,7 +5080,6 @@ section article > header > div p {
     flex-direction: row;
     justify-content: space-between;
     max-width: 1000px;
-    padding: 20px 0px !important;
     gap: 20px;
   }
   .results-header .pagination-wrapper.pagination-top {

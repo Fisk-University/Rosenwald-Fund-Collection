@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 // About Pages Layout
 // Handles all static pages with long-form academic text
 // Supports all Omeka block types: HTML, Media, Assets, etc.
@@ -133,7 +135,7 @@
 
         &:hover,
         &:focus {
-          color: darken($color-link, 15%);
+          color: color.adjust($color-link, $lightness: -15%);
           text-decoration-thickness: 2px;
         }
 
@@ -205,7 +207,7 @@
           margin-top: $space-sm;
           font-style: normal;
           font-size: $font-size-body-sm;
-          color: lighten($color-body, 20%);
+          color: color.adjust($color-body, $lightness: 20%);
 
           &::before {
             content: "— ";
@@ -285,7 +287,7 @@
       figcaption {
         text-align: center;
         font-size: $font-size-body-sm;
-        color: lighten($color-body, 20%);
+        color: color.adjust($color-body, $lightness: 20%);
         margin-top: $space-sm;
         font-style: italic;
       }
