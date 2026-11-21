@@ -166,7 +166,7 @@
 .result-thumbnail img {
     width: 100%;
     height: auto;
-    max-height: 180px;
+    max-height: unset;
     object-fit: cover;
     border-radius: 3px;
     border: 1px solid #e5e0d9;

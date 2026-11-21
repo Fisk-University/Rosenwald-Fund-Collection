@@ -5878,7 +5878,7 @@ section article > header > div p {
 .result-thumbnail img {
   width: 100%;
   height: auto;
-  max-height: 180px;
+  max-height: unset;
   -o-object-fit: cover;
      object-fit: cover;
   border-radius: 3px;
