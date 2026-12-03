@@ -4,8 +4,23 @@ $siteTitle = $site->title();
 $this->htmlElement('html')->setAttribute('lang', $this->lang());
 $this->headMeta()->setCharset('utf-8');
 $this->headMeta()->appendName('viewport', 'width=device-width, initial-scale=1');
-$this->headTitle($siteTitle)->setSeparator(' · ');
-$this->headTitle()->append($this->setting('installation_title', 'Omeka S'));
+// Tab title: "{page or item} | {site title} | {suffix}". The suffix comes from
+// the theme setting "Title suffix" (the institution's name), and falls back
+// to the installation title when that is empty.
+$titleSuffix = trim((string) $this->themeSetting('title_suffix'));
+if ($titleSuffix === '') {
+    $titleSuffix = $this->setting('installation_title', 'Omeka S');
+}
+$this->headTitle($siteTitle)->setSeparator(' | ');
+if ($titleSuffix !== $siteTitle) {
+    $this->headTitle()->append($titleSuffix);
+}
+
+// Default meta description: the site's Summary (Admin > Sites > Info).
+$siteSummary = trim((string) $site->summary());
+if ($siteSummary !== '') {
+    $this->headMeta()->appendName('description', $siteSummary);
+}
 
 $this->headLink()->prependStylesheet($this->assetUrl('css/style.css'));
 $this->headLink()->prependStylesheet($this->assetUrl('css/iconfonts.css', 'Omeka'));
