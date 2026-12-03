@@ -29,6 +29,20 @@ $this->htmlElement('body')->appendAttribute('class', 'item browse');
 // Get query parameters
 $query = $this->params()->fromQuery();
 
+// Browser tab title: the fund's name when the list is filtered to one item
+// set (a fund page's "view items" link), otherwise "Search results".
+// Level 0 sets the tab title without printing a heading.
+$browseTitle = $translate('Search results');
+$itemSetIds = array_values(array_filter((array) ($query['item_set_id'] ?? []), 'is_numeric'));
+if (count($itemSetIds) === 1) {
+    try {
+        $browseTitle = $this->api()->read('item_sets', (int) $itemSetIds[0])->getContent()->displayTitle();
+    } catch (\Exception $e) {
+        // Unknown or private item set: keep "Search results".
+    }
+}
+$this->pageTitle($browseTitle, 0);
+
 // Search Detection
 
 // Initialize search context

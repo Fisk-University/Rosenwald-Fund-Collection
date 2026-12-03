@@ -15,11 +15,19 @@ $aboutSlugs = [
 ];
 
 $currentSlug = $page->slug();
+$isHomePage = ($currentSlug === 'home' || $currentSlug === 'homepage');
+
+// Browser tab title (level 0 prints no heading). The home page keeps the
+// site title alone.
+if (!$isHomePage) {
+    $this->pageTitle($page->title(), 0);
+}
+$this->headLink(['rel' => 'canonical', 'href' => $page->siteUrl(null, true)]);
 
 // Set body class based on page type
 if (in_array($currentSlug, $aboutSlugs)) {
     $this->htmlElement('body')->appendAttribute('class', 'static-page');
-} elseif ($currentSlug === 'home' || $currentSlug === 'homepage') {
+} elseif ($isHomePage) {
     $this->htmlElement('body')->appendAttribute('class', 'homepage');
 } else {
     $this->htmlElement('body')->appendAttribute('class', 'page');

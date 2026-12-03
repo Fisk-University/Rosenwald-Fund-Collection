@@ -9,6 +9,10 @@ $this->headScript()->appendFile($this->assetUrl('js/carousel-thumbnails.js'));
 // Get the full title
 $fullTitle = $item->displayTitle();
 
+// Browser tab title and canonical address (level 0 prints no heading)
+$this->pageTitle($fullTitle, 0);
+$this->headLink(['rel' => 'canonical', 'href' => $item->siteUrl(null, true)]);
+
 // Extract school name (everything before " in ")
 $schoolName = $fullTitle;
 if (strpos($fullTitle, ' in ') !== false) {
