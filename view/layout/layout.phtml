@@ -27,16 +27,27 @@ if ($siteSummary !== '') {
 // (home, funds, About) always use the default share image, so a preview never
 // shows whichever item happens to be attached first. Items keep their own
 // image when they have one.
+//
+// Preview title: "{name} | {site title}" for pages, items and lists, and the
+// full tab title ("{site title} | {suffix}") for the home page. Sharing sets
+// only "{name}" (and escapes it twice), so its value is replaced.
+$tabTitle = html_entity_decode($this->headTitle()->renderTitle(), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$ogTitle = $tabTitle;
+$suffixEnding = ' | ' . $titleSuffix;
+if ($titleSuffix !== $siteTitle
+    && $tabTitle !== $siteTitle . $suffixEnding
+    && substr($tabTitle, -strlen($suffixEnding)) === $suffixEnding
+) {
+    $ogTitle = substr($tabTitle, 0, -strlen($suffixEnding));
+}
 $headMeta = $this->headMeta();
 $metaContainer = $headMeta->getContainer();
 $ogIndex = [];
 foreach ($metaContainer->getArrayCopy() as $index => $metaItem) {
     if (isset($metaItem->type) && $metaItem->type === 'property') {
         $ogIndex[$metaItem->property] = $index;
-        // Sharing takes og:title from the already-escaped tab title, so
-        // "Children's" would show as "Children&#039;s". Undo that once.
         if ($metaItem->property === 'og:title') {
-            $metaItem->content = html_entity_decode($metaItem->content, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $metaItem->content = $ogTitle;
         }
     }
 }
@@ -52,7 +63,7 @@ if ($shareImage !== '' && !preg_match('#^https?://#', $shareImage)) {
 $ogDefaults = [
     'og:type' => 'website',
     'og:site_name' => $siteTitle,
-    'og:title' => html_entity_decode($this->headTitle()->renderTitle(), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+    'og:title' => $ogTitle,
     'og:url' => $this->serverUrl(true),
     'og:description' => $siteSummary,
     'og:image' => $shareImage ?: $this->serverUrl($this->assetUrl('img/share-card.jpg')),
