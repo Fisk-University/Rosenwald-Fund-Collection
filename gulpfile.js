@@ -13,23 +13,18 @@ const gulp = require('gulp');
 const sass = require('gulp-sass')(require('sass'));
 const autoprefixer = require('gulp-autoprefixer');
 const cleanCSS = require('gulp-clean-css');
-const sourcemaps = require('gulp-sourcemaps');
 const rename = require('gulp-rename');
 
 // Compile SCSS into CSS
+// Source maps use Gulp 5's built-in support (replaces gulp-sourcemaps).
 gulp.task('sass', function() {
-  return gulp.src('./asset/scss/style.scss')         // entry point
-    .pipe(sourcemaps.init())
+  return gulp.src('./asset/scss/style.scss', { sourcemaps: true })  // entry point
     .pipe(sass().on('error', sass.logError))         // compile Sass
     .pipe(autoprefixer())                            // autoprefix for cross-browser
     .pipe(gulp.dest('./asset/css'))                  // unminified style.css
     .pipe(cleanCSS())                                // minify
     .pipe(rename('style.min.css'))                   // minified version
-    .pipe(sourcemaps.write('.', {
-      includeContent: true,
-      sourceRoot: '/asset/scss'
-    }))
-    .pipe(gulp.dest('./asset/css'));                 // style.min.css + map
+    .pipe(gulp.dest('./asset/css', { sourcemaps: '.' }));  // style.min.css + map
 });
 
 // Watch SCSS files
