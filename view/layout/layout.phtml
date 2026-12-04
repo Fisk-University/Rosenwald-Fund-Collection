@@ -22,6 +22,78 @@ if ($siteSummary !== '') {
     $this->headMeta()->appendName('description', $siteSummary);
 }
 
+// Link previews (Open Graph and Twitter card). The Sharing module adds tags
+// on item and page views; this fills in what it leaves out. Site pages
+// (home, funds, About) always use the default share image, so a preview never
+// shows whichever item happens to be attached first. Items keep their own
+// image when they have one.
+//
+// Preview title: "{name} | {site title}" for pages, items and lists, and the
+// full tab title ("{site title} | {suffix}") for the home page. Sharing sets
+// only "{name}" (and escapes it twice), so its value is replaced.
+$tabTitle = html_entity_decode($this->headTitle()->renderTitle(), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$ogTitle = $tabTitle;
+$suffixEnding = ' | ' . $titleSuffix;
+if ($titleSuffix !== $siteTitle
+    && $tabTitle !== $siteTitle . $suffixEnding
+    && substr($tabTitle, -strlen($suffixEnding)) === $suffixEnding
+) {
+    $ogTitle = substr($tabTitle, 0, -strlen($suffixEnding));
+}
+$headMeta = $this->headMeta();
+$metaContainer = $headMeta->getContainer();
+$ogIndex = [];
+foreach ($metaContainer->getArrayCopy() as $index => $metaItem) {
+    if (isset($metaItem->type) && $metaItem->type === 'property') {
+        $ogIndex[$metaItem->property] = $index;
+        if ($metaItem->property === 'og:title') {
+            $metaItem->content = $ogTitle;
+        }
+    }
+}
+// An item template may name a sharper preview image (its original scan).
+$previewImageUrl = (string) $this->layout()->getVariable('previewImageUrl');
+if ($previewImageUrl !== '' && isset($ogIndex['og:image'])) {
+    $metaContainer->offsetGet($ogIndex['og:image'])->content = $previewImageUrl;
+}
+$isSitePage = $this->params()->fromRoute('controller') === 'Omeka\Controller\Site\Page';
+if ($isSitePage && isset($ogIndex['og:image'])) {
+    $metaContainer->offsetUnset($ogIndex['og:image']);
+    unset($ogIndex['og:image']);
+}
+$shareImage = (string) $this->themeSettingAssetUrl('share_image');
+if ($shareImage !== '' && !preg_match('#^https?://#', $shareImage)) {
+    $shareImage = $this->serverUrl($shareImage);
+}
+$ogDefaults = [
+    'og:type' => 'website',
+    'og:site_name' => $siteTitle,
+    'og:title' => $ogTitle,
+    'og:url' => $this->serverUrl(true),
+    'og:description' => $siteSummary,
+    'og:image' => $shareImage ?: $this->serverUrl($this->assetUrl('img/share-card.jpg')),
+];
+foreach ($ogDefaults as $property => $content) {
+    if (!isset($ogIndex[$property]) && $content !== '') {
+        $headMeta->appendProperty($property, $content);
+    }
+}
+if (!isset($ogIndex['og:image'])) {
+    if (!$shareImage) {
+        $headMeta->appendProperty('og:image:width', '1200');
+        $headMeta->appendProperty('og:image:height', '630');
+    }
+    $headMeta->appendProperty('og:image:alt', $siteTitle);
+}
+$headMeta->appendName('twitter:card', 'summary_large_image');
+// X's own image tag, the same image as og:image.
+$twitterImage = isset($ogIndex['og:image'])
+    ? (string) $metaContainer->offsetGet($ogIndex['og:image'])->content
+    : $ogDefaults['og:image'];
+if ($twitterImage !== '') {
+    $headMeta->appendName('twitter:image', $twitterImage);
+}
+
 $this->headLink()->prependStylesheet($this->assetUrl('css/style.css'));
 $this->headLink()->prependStylesheet($this->assetUrl('css/iconfonts.css', 'Omeka'));
 $this->headLink()->prependStylesheet('https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Montserrat:wght@400;500;600&display=swap');
