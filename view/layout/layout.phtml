@@ -51,6 +51,11 @@ foreach ($metaContainer->getArrayCopy() as $index => $metaItem) {
         }
     }
 }
+// An item template may name a sharper preview image (its original scan).
+$previewImageUrl = (string) $this->layout()->getVariable('previewImageUrl');
+if ($previewImageUrl !== '' && isset($ogIndex['og:image'])) {
+    $metaContainer->offsetGet($ogIndex['og:image'])->content = $previewImageUrl;
+}
 $isSitePage = $this->params()->fromRoute('controller') === 'Omeka\Controller\Site\Page';
 if ($isSitePage && isset($ogIndex['og:image'])) {
     $metaContainer->offsetUnset($ogIndex['og:image']);

@@ -13,6 +13,20 @@ $fullTitle = $item->displayTitle();
 $this->pageTitle($fullTitle, 0);
 $this->headLink(['rel' => 'canonical', 'href' => $item->siteUrl(null, true)]);
 
+// Link preview image: the original scan when it is a JPEG or PNG of 5 MB or
+// less (LinkedIn's limit), because the "large" thumbnail is only 800 pixels
+// wide and looks blurry in a 1200-pixel preview card. Otherwise the layout
+// keeps the thumbnail Sharing chose.
+$previewMedia = $item->primaryMedia();
+if ($previewMedia
+    && $previewMedia->hasOriginal()
+    && in_array($previewMedia->mediaType(), ['image/jpeg', 'image/png'], true)
+    && (int) $previewMedia->size() > 0
+    && (int) $previewMedia->size() <= 5000000
+) {
+    $this->layout()->setVariable('previewImageUrl', $previewMedia->originalUrl());
+}
+
 // Extract school name (everything before " in ")
 $schoolName = $fullTitle;
 if (strpos($fullTitle, ' in ') !== false) {
