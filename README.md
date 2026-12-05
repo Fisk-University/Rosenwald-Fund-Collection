@@ -63,6 +63,55 @@ No command-line configuration is required. Advanced users can modify CSS or temp
 
 ---
 
+## Google Analytics and Tag Manager
+
+Analytics is off until you enter an ID in the theme settings. Leave both empty on test servers; with them empty, the theme loads no Google script and sends nothing.
+
+- **Google Analytics measurement ID** (`G-...`): loads Google Analytics 4 directly.
+- **Google Tag Manager container ID** (`GTM-...`): loads Tag Manager, so you can set up tags and events in Tag Manager instead of here.
+
+Use one or the other, not both, or visits are counted twice.
+
+### Analytics events
+
+The theme sends no events of its own. Each site lists the ones it wants in the theme setting **Analytics events**, one per line:
+
+```
+event_name: CSS selector | param_name=.selector
+```
+
+- Clicking a link or button that matches the selector (or anything inside one) sends `event_name` with `link_text` and `link_url`. For links to a file, it also sends `file_name` (the link's title, which Omeka sets to the uploaded file name) and `file_extension`.
+- Submitting a form that matches sends `event_name` with one parameter per chosen dropdown value in the form's property search fields, named after the property's local name (for example `state` and `county` for `rfc:state` and `rfc:county`). Text typed into a search box is never sent.
+- Each `| param_name=.selector` adds the text of the nearest element matching `.selector`, for example a name shown next to the link.
+- Event and parameter names use letters, digits and underscores, start with a letter, and are 40 characters at most. Lines starting with `#` are ignored. The first matching line wins.
+
+With a measurement ID, events go straight to Google Analytics. With only a Tag Manager ID, they are pushed to Tag Manager's data layer as `{ event: "event_name", ...parameters }`, ready for a Custom Event trigger.
+
+The Fisk Rosenwald site uses:
+
+```
+property_search: #dual-property-search-form, #location-search-form
+image_download: a[href*="/original/"][href$=".jpg" i], a[href*="/original/"][href$=".jpeg" i], a[href*="/original/"][href$=".png" i], a[href*="/original/"][href$=".tif" i], a[href*="/original/"][href$=".tiff" i]
+map_link_click: .view-school-link | place_name=.school-name
+browse_all_click: .block-browsePreview .preview-block > a
+```
+
+To count a link you add in a page's HTML block, give it a class and add a line for it:
+
+```html
+<a class="newsletter-link" href="https://example.org/newsletter">Join our newsletter</a>
+```
+
+```
+newsletter_signup: .newsletter-link
+```
+
+No names or email addresses are sent. PDF and document downloads are already counted by Google's own `file_download` event.
+
+To see the parameters in reports, register each one you use as an event-scoped custom dimension in Google Analytics (Admin, Custom definitions). If your site has a privacy statement, list your events in it.
+
+---
+
 ## Search Architecture
 
 This theme uses a standardized approach to search parameters for consistency across all search mechanisms:

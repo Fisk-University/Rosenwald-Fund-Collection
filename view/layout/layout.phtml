@@ -112,11 +112,51 @@ $this->jsTranslate();
 $this->trigger('view.layout');
 $userBar = $this->userBar();
 
-// Google Analytics 4: printed only when the theme setting "Google Analytics
-// measurement ID" holds a valid ID (G-...), so test servers can leave it empty.
+// Google Analytics 4 and Google Tag Manager: each printed only when its theme
+// setting holds a valid ID (G-... or GTM-...), so test servers can leave them
+// empty.
 $gaMeasurementId = strtoupper(trim((string) $this->themeSetting('ga_measurement_id')));
 if (!preg_match('/^G-[A-Z0-9]+$/', $gaMeasurementId)) {
     $gaMeasurementId = '';
+}
+$gtmContainerId = strtoupper(trim((string) $this->themeSetting('gtm_container_id')));
+if (!preg_match('/^GTM-[A-Z0-9]+$/', $gtmContainerId)) {
+    $gtmContainerId = '';
+}
+
+// Analytics events from the theme setting "Analytics events", one per line:
+//   event_name: CSS selector | param_name=.selector | ...
+// Read by asset/js/analytics-events.js. Lines that don't fit are skipped.
+$analyticsEvents = [];
+if ($gaMeasurementId !== '' || $gtmContainerId !== '') {
+    $namePattern = '/^[A-Za-z][A-Za-z0-9_]{0,39}$/';
+    $lines = preg_split('/\R/', (string) $this->themeSetting('analytics_events'));
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '' || $line[0] === '#' || strpos($line, ':') === false) {
+            continue;
+        }
+        list($eventName, $rest) = array_map('trim', explode(':', $line, 2));
+        $parts = array_map('trim', explode(' | ', $rest));
+        $selector = array_shift($parts);
+        if (!preg_match($namePattern, $eventName) || $selector === '') {
+            continue;
+        }
+        $params = [];
+        foreach ($parts as $part) {
+            if (strpos($part, '=') === false) {
+                continue;
+            }
+            list($paramName, $paramSelector) = array_map('trim', explode('=', $part, 2));
+            if (preg_match($namePattern, $paramName) && $paramSelector !== '') {
+                $params[$paramName] = $paramSelector;
+            }
+        }
+        $analyticsEvents[] = ['event' => $eventName, 'selector' => $selector, 'params' => $params];
+        if (count($analyticsEvents) >= 50) {
+            break;
+        }
+    }
 }
 ?>
 <?php echo $this->doctype(); ?>
@@ -127,6 +167,14 @@ if (!preg_match('/^G-[A-Z0-9]+$/', $gaMeasurementId)) {
     <?php echo $this->headLink(); ?>
     <?php echo $this->headScript(); ?>
     <?php echo $this->headStyle(); ?>
+    <?php if ($gtmContainerId !== ''): ?>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','<?php echo $gtmContainerId; ?>');</script>
+    <?php endif; ?>
     <?php if ($gaMeasurementId !== ''): ?>
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo $gaMeasurementId; ?>"></script>
@@ -137,9 +185,16 @@ if (!preg_match('/^G-[A-Z0-9]+$/', $gaMeasurementId)) {
         gtag('config', '<?php echo $gaMeasurementId; ?>');
     </script>
     <?php endif; ?>
+    <?php if ($analyticsEvents): ?>
+    <script type="application/json" id="analytics-events-config"><?php echo json_encode($analyticsEvents, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE); ?></script>
+    <script defer src="<?php echo $this->escapeHtmlAttr($this->assetUrl('js/analytics-events.js')); ?>"></script>
+    <?php endif; ?>
   </head>
 
   <?php echo $this->htmlElement('body'); ?>
+    <?php if ($gtmContainerId !== ''): ?>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?php echo $gtmContainerId; ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <?php endif; ?>
     <?php echo $userBar; ?>
 
     <div class="sandpaper-bg">
