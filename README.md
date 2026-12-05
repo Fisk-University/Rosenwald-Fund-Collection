@@ -63,6 +63,32 @@ No command-line configuration is required. Advanced users can modify CSS or temp
 
 ---
 
+## Google Analytics
+
+Analytics is off until you enter a Google Analytics 4 measurement ID (starting with `G-`) in the theme setting **Google Analytics measurement ID**. Leave it empty on test servers. With it empty, the theme loads no Google script and sends nothing.
+
+With an ID set, the theme also sends these events, for things Google Analytics does not count on its own:
+
+| Event | When | Parameters |
+| --- | --- | --- |
+| `property_search` | A two-dropdown property search is submitted (the theme's location form or the UnitedSearch module's dual-property form) | One per chosen value, named after the property's local name (for example `state` and `county` for `rfc:state` and `rfc:county`) |
+| `image_download` | A link to an original image file is clicked | `file_name`, `file_extension` |
+| `map_link_click` | The link in a map popup is clicked | `place_name`, `link_text` |
+| `browse_all_click` | The "browse all" link of a Browse preview page block is clicked | `link_text`, `link_url` |
+| any name you choose | A link or button in page HTML with `data-ga-event="name"` is clicked | `link_text`, `link_url`, plus one per `data-ga-param-*` attribute |
+
+For example, to count a newsletter link added in an HTML block:
+
+```html
+<a href="https://example.org/newsletter" data-ga-event="newsletter_signup">Join our newsletter</a>
+```
+
+No names, email addresses or typed search text are sent. PDF and document downloads are counted by Google's own `file_download` event.
+
+To see the parameters in reports, register each one you want as an event-scoped custom dimension in Google Analytics (Admin, Custom definitions). If your site has a privacy statement, list these events in it.
+
+---
+
 ## Search Architecture
 
 This theme uses a standardized approach to search parameters for consistency across all search mechanisms:
