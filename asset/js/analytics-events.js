@@ -1,41 +1,81 @@
 // asset/js/analytics-events.js
 //
-// Google Analytics 4 events for the things GA does not count on its own.
-// The layout loads this file only when the theme setting "Google Analytics
-// measurement ID" holds an ID, so a site without Analytics sends nothing.
-// No names, emails or typed search text are sent: only which link or
-// filter was used.
+// Analytics events set by each site in the theme setting "Analytics events".
 //
-// Events:
-//   property_search  A two-dropdown property search form was submitted
-//                    (the theme's location form or the UnitedSearch
-//                    module's). One parameter per chosen value, named after
-//                    the property's local name (rfc:state -> state,
-//                    rfc:county -> county); value_1 / value_2 if none.
-//   image_download   A link to an original image file was clicked
-//                    (file_name, file_extension). PDFs and documents are
-//                    already counted by GA's own file_download event.
-//   map_link_click   The link in a map popup was clicked (place_name,
-//                    link_text).
-//   browse_all_click The "browse all" link of a Browse preview block was
-//                    clicked (link_text, link_url).
-//   Any other name   Any link or button with data-ga-event="name", for
-//                    example a newsletter link added in a page's HTML:
-//                    <a href="..." data-ga-event="newsletter_signup">.
-//                    Sends link_text and link_url, plus any extra
-//                    data-ga-param-* attributes as parameters.
+// The layout turns that setting into a JSON list (#analytics-events-config),
+// and loads this file only when the list has rules and a Google Analytics or
+// Tag Manager ID is set. Each rule names an event, a CSS selector, and
+// optional extra parameters:
+//
+//   event_name: CSS selector | param_name=.selector | ...
+//
+// Clicking a link or button that matches (or anything inside one) sends the
+// event with:
+//   link_text       The link's text, or its title, image alt or aria-label.
+//   link_url        The link's address.
+//   file_name       For links to a file: the link's title, or the file's name.
+//   file_extension  For links to a file: jpg, pdf, and so on.
+// Submitting a form that matches sends the event with one parameter per
+// chosen search value (property[n][text] fields from dropdowns, never typed
+// text), named after the property's local name, for example state and county.
+// Each param_name=.selector adds the text of the nearest element matching
+// .selector, looking outward from the clicked link or submitted form.
+//
+// The first rule that matches wins. Events go to Google Analytics through
+// gtag when it is on the page, and otherwise to Tag Manager's dataLayer as
+// { event: event_name, ...parameters }.
 (function () {
   'use strict';
 
-  if (typeof window.gtag !== 'function') {
+  var config = document.getElementById('analytics-events-config');
+  var rules;
+  try {
+    rules = JSON.parse(config ? config.textContent : '[]');
+  } catch (e) {
+    return;
+  }
+  if (!Array.isArray(rules)) {
     return;
   }
 
-  var IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'tif', 'tiff', 'webp', 'jp2', 'bmp'];
+  function validSelector(selector) {
+    try {
+      document.querySelector(selector);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Drop rules and parameters whose selectors the browser can't read.
+  rules = rules.filter(function (rule) {
+    if (!rule || typeof rule.event !== 'string' || !validSelector(rule.selector)) {
+      return false;
+    }
+    var params = {};
+    Object.keys(rule.params || {}).forEach(function (name) {
+      if (validSelector(rule.params[name])) {
+        params[name] = rule.params[name];
+      }
+    });
+    rule.params = params;
+    return true;
+  });
+  if (!rules.length) {
+    return;
+  }
 
   function send(name, params) {
     try {
-      window.gtag('event', name, params || {});
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, params);
+      } else if (window.dataLayer && typeof window.dataLayer.push === 'function') {
+        var data = { event: name };
+        Object.keys(params).forEach(function (key) {
+          data[key] = params[key];
+        });
+        window.dataLayer.push(data);
+      }
     } catch (e) {
       // Analytics must never break the page.
     }
@@ -54,87 +94,94 @@
     return local.slice(0, 40);
   }
 
-  // Two-dropdown property search: the theme's own form and the UnitedSearch
-  // module's. Each chosen value is in a property[n][text] field, paired with
-  // the hidden property[n][property] input that says which property it
-  // searches. Listened to after the form's own handlers, because the
-  // UnitedSearch form copies the dropdown values into those fields on submit.
-  var PROPERTY_SEARCH_FORMS = ['location-search-form', 'dual-property-search-form'];
-  document.addEventListener('submit', function (event) {
-    var form = event.target;
-    if (!form || PROPERTY_SEARCH_FORMS.indexOf(form.id) === -1) {
-      return;
+  // Text of the nearest element matching selector, looking outward from el.
+  function nearestText(el, selector) {
+    for (var node = el; node && node.nodeType === 1; node = node.parentElement) {
+      var hit = node.matches(selector) ? node : node.querySelector(selector);
+      if (hit) {
+        return clean(hit.textContent);
+      }
     }
+    return '';
+  }
+
+  function addRuleParams(params, el, rule) {
+    Object.keys(rule.params).forEach(function (name) {
+      var text = nearestText(el, rule.params[name]);
+      if (text) {
+        params[name] = text;
+      }
+    });
+    return params;
+  }
+
+  var PAGE_EXTENSIONS = ['htm', 'html', 'php', 'asp', 'aspx'];
+
+  function clickParams(el) {
+    var link = el.closest('a, button') || el;
+    var img = link.querySelector('img');
+    var href = link.getAttribute('href') || '';
+    var params = {
+      link_text: clean(link.textContent) || clean(link.getAttribute('title')) ||
+        clean(img && img.getAttribute('alt')) || clean(link.getAttribute('aria-label'))
+    };
+    if (href) {
+      params.link_url = href.slice(0, 200);
+      var file = href.split(/[?#]/)[0].match(/\/([^/]+)\.([A-Za-z0-9]{1,5})$/);
+      if (file && PAGE_EXTENSIONS.indexOf(file[2].toLowerCase()) === -1) {
+        // Omeka puts the uploaded file name in the link's title; the stored name is a hash.
+        params.file_name = clean(link.getAttribute('title')) || clean(file[1] + '.' + file[2]);
+        params.file_extension = file[2].toLowerCase();
+      }
+    }
+    return params;
+  }
+
+  // Chosen search values: property[n][text] fields that are dropdowns, or
+  // hidden fields a script filled from dropdowns. Typed text is never sent.
+  function formParams(form) {
     var params = {};
     var fields = form.querySelectorAll('[name^="property["][name$="[text]"]');
     Array.prototype.forEach.call(fields, function (field, i) {
+      var chosen = field.tagName === 'SELECT' || (field.tagName === 'INPUT' && field.type === 'hidden');
       var value = clean(field.value);
-      if (!value || field.disabled) {
+      if (!chosen || !value || field.disabled) {
         return;
       }
       var index = (field.name.match(/^property\[(\d+)\]/) || [])[1];
       var termInput = index !== undefined ? form.querySelector('input[name="property[' + index + '][property]"]') : null;
       params[paramName(termInput && termInput.value, 'value_' + (i + 1))] = value;
     });
-    if (Object.keys(params).length) {
-      send('property_search', params);
-    }
-  });
+    return params;
+  }
 
+  // Clicks: listened to early, so a link that leaves the page still counts.
   document.addEventListener('click', function (event) {
-    var link = event.target && event.target.closest ? event.target.closest('a, button') : null;
-    if (!link) {
+    var target = event.target;
+    if (!target || !target.closest) {
       return;
     }
-    var href = link.getAttribute('href') || '';
-
-    // Anything marked by hand in page HTML.
-    var custom = link.getAttribute('data-ga-event');
-    if (custom && /^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(custom)) {
-      var params = { link_text: clean(link.textContent), link_url: href.slice(0, 200) };
-      Array.prototype.forEach.call(link.attributes, function (attr) {
-        if (attr.name.indexOf('data-ga-param-') === 0) {
-          params[paramName(attr.name.slice(14), 'param')] = clean(attr.value);
-        }
-      });
-      send(custom, params);
-      return;
-    }
-
-    // Original image files. Omeka stores originals under /original/,
-    // whether on the server (/files/original/) or in S3.
-    var path = href.split(/[?#]/)[0];
-    if (/\/original\/[^/]+$/.test(path)) {
-      var ext = (path.split('.').pop() || '').toLowerCase();
-      if (IMAGE_EXTENSIONS.indexOf(ext) !== -1) {
-        // Omeka puts the uploaded file name in the link's title; the stored name is a hash.
-        var img = link.querySelector('img');
-        send('image_download', {
-          file_name: clean(link.getAttribute('title')) || clean(link.textContent) ||
-            clean(img && img.getAttribute('alt')) || path.split('/').pop(),
-          file_extension: ext
-        });
+    for (var i = 0; i < rules.length; i++) {
+      var el = target.closest(rules[i].selector);
+      if (el && el.tagName !== 'FORM') {
+        send(rules[i].event, addRuleParams(clickParams(el), el, rules[i]));
+        return;
       }
-      return;
-    }
-
-    // Map popup link (built by map-popup.js).
-    if (link.classList.contains('view-school-link')) {
-      var popup = link.closest('.school-popup-info');
-      var place = popup ? popup.querySelector('.school-name') : null;
-      send('map_link_click', {
-        place_name: clean(place && place.textContent),
-        link_text: clean(link.textContent)
-      });
-      return;
-    }
-
-    // "Browse all" link of Omeka's Browse preview page block.
-    if (link.parentElement && link.parentElement.classList.contains('preview-block') && link.closest('.block-browsePreview')) {
-      send('browse_all_click', {
-        link_text: clean(link.textContent),
-        link_url: href.slice(0, 200)
-      });
     }
   }, true);
+
+  // Forms: listened to after the form's own handlers, because some (like the
+  // UnitedSearch dual-property form) copy dropdown values into fields on submit.
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    if (!form || !form.matches) {
+      return;
+    }
+    for (var i = 0; i < rules.length; i++) {
+      if (form.matches(rules[i].selector)) {
+        send(rules[i].event, addRuleParams(formParams(form), form, rules[i]));
+        return;
+      }
+    }
+  });
 })();
