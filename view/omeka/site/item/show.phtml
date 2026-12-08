@@ -1,7 +1,5 @@
 <?php
 $escape = $this->plugin('escapeHtml');
-$this->headLink()->appendStylesheet($this->assetUrl('css/resource-page.css'));
-$this->headLink()->appendStylesheet($this->assetUrl('css/item-page.css'));
 $this->htmlElement('body')->appendAttribute('class', 'item resource show');
 $this->headScript()->appendFile($this->assetUrl('js/item-page.js'));
 $this->headScript()->appendFile($this->assetUrl('js/carousel-thumbnails.js'));
