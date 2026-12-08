@@ -204,7 +204,8 @@ if ($paginator && $totalResults > 0 && isset($query['page'])) {
     // Display search results header
     echo $this->partial('common/search/search-results-header.phtml', [
         'searchContext' => $searchContext,
-        'totalResults' => $totalResults
+        'totalResults' => $totalResults,
+        'browseTitle' => $browseTitle
     ]); 
     ?>
     
@@ -224,6 +225,12 @@ if ($paginator && $totalResults > 0 && isset($query['page'])) {
                 'query' => $query
             ]);
         }
+
+        // Filter chips: what's on, each removable (search box redesign)
+        echo $this->partial('common/search/search-active-filters.phtml', [
+            'searchContext' => $searchContext,
+            'query' => $query
+        ]);
         ?>
     </div>
 

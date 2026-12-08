@@ -1,0 +1,89 @@
+<?php
+/**
+ * Active filter chips
+ *
+ * One chip per filter that is on: each ticked file type, each ticked
+ * collection, and the date range when it differs from 1910 to 1950. Each
+ * chip is a link to the same search without that filter. "Clear all" goes
+ * back to the full collection with no search or filters.
+ *
+ * Renders nothing when no search or filter is on.
+ */
+
+$translate = $this->plugin('translate');
+$escape = $this->plugin('escapeHtml');
+$escapeAttr = $this->plugin('escapeHtmlAttr');
+
+$query = isset($query) ? $query : $this->params()->fromQuery();
+$searchContext = isset($searchContext) ? $searchContext : [];
+
+$browseUrl = function (array $q) {
+    unset($q['page']);
+    return $this->url('site/resource', ['controller' => 'item', 'action' => 'browse'], ['query' => $q], true);
+};
+
+$values = function ($key) use ($query) {
+    return array_values(array_filter(array_map('strval', (array) ($query[$key] ?? [])), 'strlen'));
+};
+
+$chips = [];
+
+$fileTypeLabels = ['image/jpeg' => 'jpeg/jpg', 'image/png' => 'png', 'application/pdf' => 'pdf'];
+foreach ($values('file_type') as $type) {
+    $q = $query;
+    $q['file_type'] = array_values(array_diff($values('file_type'), [$type]));
+    $chips[] = [$fileTypeLabels[$type] ?? $type, $browseUrl($q)];
+}
+
+foreach ($values('collection') as $id) {
+    $label = null;
+    if (ctype_digit($id)) {
+        try {
+            $label = $this->api()->read('item_sets', (int) $id)->getContent()->displayTitle();
+        } catch (\Exception $e) {
+            $label = null;
+        }
+    }
+    if ($label === null) {
+        continue;
+    }
+    $q = $query;
+    $q['collection'] = array_values(array_diff($values('collection'), [$id]));
+    $chips[] = [$label, $browseUrl($q)];
+}
+
+$dateStart = (string) ($query['date_start'] ?? '');
+$dateEnd = (string) ($query['date_end'] ?? '');
+if (($dateStart !== '' && (int) $dateStart !== 1910) || ($dateEnd !== '' && (int) $dateEnd !== 1950)) {
+    $q = $query;
+    unset($q['date_start'], $q['date_end']);
+    $chips[] = [
+        sprintf($translate('%1$s to %2$s'), $dateStart !== '' ? (int) $dateStart : 1910, $dateEnd !== '' ? (int) $dateEnd : 1950),
+        $browseUrl($q),
+    ];
+}
+
+$hasSearch = ($searchContext['type'] ?? 'none') !== 'none';
+if (!$chips && !$hasSearch) {
+    return;
+}
+?>
+
+<div class="search-active-filters">
+    <?php if ($chips): ?>
+    <ul class="filter-chips" aria-label="<?php echo $escapeAttr($translate('Filters on')); ?>">
+        <?php foreach ($chips as [$label, $url]): ?>
+        <li>
+            <a class="filter-chip" href="<?php echo $escapeAttr($url); ?>">
+                <span class="sr-only"><?php echo $escape($translate('Remove filter:')); ?></span>
+                <?php echo $escape($label); ?>
+                <span class="filter-chip-x" aria-hidden="true"></span>
+            </a>
+        </li>
+        <?php endforeach; ?>
+    </ul>
+    <?php endif; ?>
+    <a class="clear-all-link" href="<?php echo $escapeAttr($this->url('site/resource', ['controller' => 'item', 'action' => 'browse'], [], true)); ?>">
+        <?php echo $escape($translate('Clear all')); ?>
+    </a>
+</div>

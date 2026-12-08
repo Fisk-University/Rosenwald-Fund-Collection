@@ -19,11 +19,12 @@ $searchTerm = isset($searchContext['searchTerm']) ? $searchContext['searchTerm']
           class="search-form keyword-search-form">
         
         <div class="search-field-group">
-            <label for="search-term" class="search-label">
+            <label for="search-term" class="search-label sr-only">
                 <?php echo $translate('Search term'); ?>
             </label>
             
             <div class="search-input-wrapper">
+                <span class="search-input-icon" aria-hidden="true"></span>
                 <input type="text" 
                        id="search-term" 
                        name="fulltext_search" 
