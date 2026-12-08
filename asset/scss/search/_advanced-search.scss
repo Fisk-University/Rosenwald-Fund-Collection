@@ -1,0 +1,204 @@
+/**
+ * Advanced item search (item/search)
+ *
+ * Styles Omeka's standard advanced search form. The form's markup comes from
+ * Omeka core, not this theme: each part is a .field with a .field-meta label,
+ * an optional .field-description and .inputs. Nothing here depends on
+ * template changes, so the page keeps working as Omeka updates the form.
+ */
+
+body.items.search #content > .container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+
+  > h2 {
+    font-family: $font-serif;
+    font-weight: $weight-regular;
+    font-size: 30px;
+    line-height: 1.15;
+    color: $color-heading;
+    text-transform: none;
+    margin: 0 0 20px;
+  }
+
+  // The card, matching the search card on the results page
+  .advanced-search-content {
+    background-color: $color-search-bg;
+    border: 1px solid $color-divider;
+    border-top: 4px solid $color-accent;
+    border-radius: 4px;
+    padding: 8px 16px;
+  }
+
+  .field {
+    padding: 16px 0;
+    border-bottom: 1px solid $color-divider;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  // Label, plus any add button or expand toggle beside it
+  .field-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+
+    > .collapsible,
+    > .field-description {
+      flex-basis: 100%;
+    }
+  }
+
+  .field-meta label,
+  .field-meta .label {
+    display: block;
+    font-family: $font-sans;
+    font-size: $font-size-body-sm;
+    font-weight: $weight-semibold;
+    color: $color-heading;
+    margin: 0 0 4px;
+  }
+
+  .field-description {
+    font-family: $font-sans;
+    font-size: 14px;
+    color: $color-breadcrumb;
+    margin: 0 0 8px;
+  }
+
+  .inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  // One row per condition (and the sort pair)
+  .inputs,
+  .value {
+    > select,
+    > input[type="text"],
+    > input:not([type]) {
+      flex: 1 1 160px;
+      min-width: 0;
+    }
+  }
+
+  .value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  // The sort field puts its two selects straight inside .inputs
+  .inputs:not(:has(.value)) {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  select,
+  input[type="text"],
+  input:not([type]) {
+    height: 44px;
+    max-width: 100%;
+    padding: 0 10px;
+    font-family: $font-sans;
+    font-size: 16px;
+    color: $color-heading;
+    background-color: $color-bg-light;
+    border: 1.5px solid $color-input-border;
+    border-radius: 6px;
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 2px;
+      border-color: $color-primary;
+    }
+  }
+
+  // Add and remove buttons keep Omeka's icons, in a square tap target
+  button.add-value,
+  button.remove-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    padding: 0;
+    color: $color-primary;
+    background: $color-bg-light;
+    border: 1.5px solid $color-input-border;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover {
+      background: $color-tape;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 2px;
+    }
+  }
+
+  button.add-value {
+    align-self: flex-start;
+  }
+
+  #page-actions {
+    margin-top: 24px;
+
+    input[type="submit"],
+    button[type="submit"] {
+      height: 48px;
+      padding: 0 32px;
+      font-family: $font-sans;
+      font-size: 16px;
+      font-weight: $weight-semibold;
+      color: $color-white;
+      background-color: $color-primary;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+
+      &:hover {
+        background-color: $btn-primary-hover;
+      }
+
+      &:active {
+        background-color: $btn-primary-pressed;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $color-accent;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  // 576px
+  @media screen and (min-width: $breakpoint-sm) {
+    padding: 60px 30px 72px;
+
+    > h2 {
+      font-size: 36px;
+    }
+
+    .advanced-search-content {
+      padding: 8px 24px;
+    }
+  }
+
+  // 768px
+  @media screen and (min-width: $breakpoint-md) {
+    > h2 {
+      font-size: 40px;
+    }
+  }
+}

@@ -5,9 +5,11 @@
  * One chip per filter that is on: each ticked file type, each ticked
  * collection, and the date range when it differs from 1910 to 1950. Each
  * chip is a link to the same search without that filter. "Clear all" goes
- * back to the full collection with no search or filters.
+ * back to the full collection with no search or filters, and shows only when
+ * a search or filter is on.
  *
- * Renders nothing when no search or filter is on.
+ * "Advanced search" always shows. It opens Omeka's standard advanced search
+ * form (item/search), carrying over the current search and filters.
  */
 
 $translate = $this->plugin('translate');
@@ -64,9 +66,10 @@ if (($dateStart !== '' && (int) $dateStart !== 1910) || ($dateEnd !== '' && (int
 }
 
 $hasSearch = ($searchContext['type'] ?? 'none') !== 'none';
-if (!$chips && !$hasSearch) {
-    return;
-}
+
+$advancedQuery = $query;
+unset($advancedQuery['page']);
+$advancedUrl = $this->url('site/resource', ['controller' => 'item', 'action' => 'search'], ['query' => $advancedQuery], true);
 ?>
 
 <div class="search-active-filters">
@@ -83,7 +86,12 @@ if (!$chips && !$hasSearch) {
         <?php endforeach; ?>
     </ul>
     <?php endif; ?>
+    <?php if ($chips || $hasSearch): ?>
     <a class="clear-all-link" href="<?php echo $escapeAttr($this->url('site/resource', ['controller' => 'item', 'action' => 'browse'], [], true)); ?>">
         <?php echo $escape($translate('Clear all')); ?>
+    </a>
+    <?php endif; ?>
+    <a class="advanced-search-link" href="<?php echo $escapeAttr($advancedUrl); ?>">
+        <?php echo $escape($translate('Advanced search')); ?>
     </a>
 </div>
