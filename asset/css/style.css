@@ -6046,11 +6046,15 @@ body.items.search #content > .container .field-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  gap: 8px 12px;
 }
 body.items.search #content > .container .field-meta > .collapsible,
 body.items.search #content > .container .field-meta > .field-description {
   flex-basis: 100%;
+  order: 1;
+}
+body.items.search #content > .container .field-meta > a.expand {
+  display: none;
 }
 body.items.search #content > .container .field-meta label,
 body.items.search #content > .container .field-meta .label {
@@ -6059,7 +6063,7 @@ body.items.search #content > .container .field-meta .label {
   font-size: 16px;
   font-weight: 600;
   color: #442F2A;
-  margin: 0 0 4px;
+  margin: 0;
 }
 body.items.search #content > .container .field-description {
   font-family: "Montserrat", sans-serif;
@@ -6112,6 +6116,17 @@ body.items.search #content > .container input:not([type]):focus-visible {
   outline-offset: 2px;
   border-color: #653C2C;
 }
+body.items.search #content > .container select {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23442F2A' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px 9px;
+  text-overflow: ellipsis;
+}
 body.items.search #content > .container button.add-value,
 body.items.search #content > .container button.remove-value {
   display: inline-flex;
@@ -6135,9 +6150,6 @@ body.items.search #content > .container button.add-value:focus-visible,
 body.items.search #content > .container button.remove-value:focus-visible {
   outline: 2px solid #B65934;
   outline-offset: 2px;
-}
-body.items.search #content > .container button.add-value {
-  align-self: flex-start;
 }
 body.items.search #content > .container #page-actions {
   margin-top: 24px;
@@ -7486,6 +7498,11 @@ body.item.resource.show .skip-link:focus {
   .search-results-container .search-results-content {
     margin-left: 222px;
   }
+  .search-results-container .no-results {
+    max-width: none;
+    margin-left: 222px;
+    margin-right: 0;
+  }
   .date-range-filter h4 {
     font-size: 20px;
   }
@@ -7495,7 +7512,8 @@ body.item.resource.show .skip-link:focus {
     width: 200px;
     margin-right: 32px;
   }
-  .search-results-container .search-results-content {
+  .search-results-container .search-results-content,
+  .search-results-container .no-results {
     margin-left: 232px;
   }
   .date-range-filter {
