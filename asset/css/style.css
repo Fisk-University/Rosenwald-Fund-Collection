@@ -4753,7 +4753,7 @@ section article > header > div p {
  * Search results header and search box
  *
  * "Search results" label, the search as a serif page title, then a card with
- * a tape-colored top edge holding one joined search bar (icon, input and
+ * an accent-line top edge holding one joined search bar (icon, input and
  * button), and the active filter chips under it.
  */
 .search-results-container {
@@ -4772,7 +4772,7 @@ section article > header > div p {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #93340E;
+  color: #706E61;
   margin: 0 0 6px;
 }
 .search-results-container .search-results-title {
@@ -4793,7 +4793,7 @@ section article > header > div p {
   position: relative;
   background-color: #F6F0EB;
   border: 1px solid #DCD0C9;
-  border-top: 8px solid #F0D4C4;
+  border-top: 4px solid #B65934;
   border-radius: 4px;
   width: 100%;
   max-width: none;
@@ -4815,12 +4815,13 @@ section article > header > div p {
   display: flex;
   align-items: stretch;
   height: 50px;
-  background: #FFFFFF;
-  border: 1.5px solid #653C2C;
+  background: #FFFAFA;
+  border: 1.5px solid #947E72;
   border-radius: 6px;
   overflow: hidden;
 }
 .search-results-container .keyword-search-container .keyword-search-form .search-input-wrapper:focus-within {
+  border-color: #653C2C;
   outline: 2px solid #B65934;
   outline-offset: 2px;
 }
@@ -4847,12 +4848,12 @@ section article > header > div p {
   border-radius: 0;
 }
 .search-results-container .keyword-search-container .keyword-search-form .search-input-wrapper .search-text-input::-moz-placeholder {
-  color: #56352D;
-  opacity: 0.8;
+  color: #706E61;
+  opacity: 1;
 }
 .search-results-container .keyword-search-container .keyword-search-form .search-input-wrapper .search-text-input::placeholder {
-  color: #56352D;
-  opacity: 0.8;
+  color: #706E61;
+  opacity: 1;
 }
 .search-results-container .keyword-search-container .keyword-search-form .search-input-wrapper .search-text-input:focus {
   outline: none;
@@ -4907,7 +4908,7 @@ section article > header > div p {
   text-decoration: none;
 }
 .search-results-container .search-active-filters .filter-chip:hover {
-  background: rgb(233.7972972973, 194.2189189189, 171.6027027027);
+  background: #DCD0C9;
 }
 .search-results-container .search-active-filters .filter-chip:focus-visible {
   outline: 2px solid #B65934;

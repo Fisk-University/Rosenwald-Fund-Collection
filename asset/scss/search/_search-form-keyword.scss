@@ -1,10 +1,9 @@
-@use 'sass:color';
 
 /**
  * Search results header and search box
  *
  * "Search results" label, the search as a serif page title, then a card with
- * a tape-colored top edge holding one joined search bar (icon, input and
+ * an accent-line top edge holding one joined search bar (icon, input and
  * button), and the active filter chips under it.
  */
 
@@ -27,7 +26,7 @@
     font-weight: $weight-semibold;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: $color-link;
+    color: $color-breadcrumb;
     margin: 0 0 6px;
   }
 
@@ -52,7 +51,7 @@
     position: relative;
     background-color: $color-search-bg;
     border: 1px solid $color-divider;
-    border-top: 8px solid $color-tape;
+    border-top: 4px solid $color-accent;
     border-radius: 4px;
     width: 100%;
     max-width: none;
@@ -77,12 +76,13 @@
         display: flex;
         align-items: stretch;
         height: 50px;
-        background: $color-white;
-        border: 1.5px solid $color-primary;
+        background: $color-bg-light;
+        border: 1.5px solid $color-input-border;
         border-radius: 6px;
         overflow: hidden;
 
         &:focus-within {
+          border-color: $color-primary;
           outline: 2px solid $color-accent;
           outline-offset: 2px;
         }
@@ -112,8 +112,8 @@
           border-radius: 0;
 
           &::placeholder {
-            color: $color-body;
-            opacity: 0.8;
+            color: $color-breadcrumb;
+            opacity: 1;
           }
 
           &:focus {
@@ -179,7 +179,7 @@
       text-decoration: none;
 
       &:hover {
-        background: color.adjust($color-tape, $lightness: -6%);
+        background: $color-divider;
       }
 
       &:focus-visible {
