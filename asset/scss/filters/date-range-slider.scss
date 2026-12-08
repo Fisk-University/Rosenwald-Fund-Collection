@@ -250,6 +250,20 @@
         display: none;
     }
 
+    /* Open: more room under the button and on the sides of the panel */
+    .search-filters-toggle[aria-expanded="true"] {
+        margin-bottom: 28px;
+    }
+
+    .search-filters-toggle[aria-expanded="true"] + .search-filters-sidebar {
+        padding: 0 16px;
+    }
+
+    /* Closed: pull the results up closer to the button */
+    .search-filters-toggle[aria-expanded="false"] ~ .search-results-content .results-count-pagination {
+        margin-top: 32px;
+    }
+
     /* The button already says "Filters" on phones */
     .search-filters-toggle:not([hidden]) + .search-filters-sidebar .date-range-filter h3 {
         display: none;
