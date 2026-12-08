@@ -131,6 +131,14 @@
     .search-results-container .search-results-content {
         margin-left: 222px;
     }
+
+    // The filters float on the left. The no-results box sits in the same
+    // column as the results list, so it never runs under the filters.
+    .search-results-container .no-results {
+        max-width: none;
+        margin-left: 222px;
+        margin-right: 0;
+    }
     
     .date-range-filter h4 {
         font-size: 20px;
@@ -143,7 +151,8 @@
         margin-right: 32px;
     }
     
-    .search-results-container .search-results-content {
+    .search-results-container .search-results-content,
+    .search-results-container .no-results {
         margin-left: 232px;
     }
     
