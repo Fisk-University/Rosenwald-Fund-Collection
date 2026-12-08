@@ -6042,7 +6042,18 @@ body.items.search #content > .container .field {
 body.items.search #content > .container .field:last-child {
   border-bottom: 0;
 }
-body.items.search #content > .container .field-meta label {
+body.items.search #content > .container .field-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+body.items.search #content > .container .field-meta > .collapsible,
+body.items.search #content > .container .field-meta > .field-description {
+  flex-basis: 100%;
+}
+body.items.search #content > .container .field-meta label,
+body.items.search #content > .container .field-meta .label {
   display: block;
   font-family: "Montserrat", sans-serif;
   font-size: 16px;

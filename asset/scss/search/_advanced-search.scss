@@ -40,7 +40,21 @@ body.items.search #content > .container {
     }
   }
 
-  .field-meta label {
+  // Label, plus any add button or expand toggle beside it
+  .field-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+
+    > .collapsible,
+    > .field-description {
+      flex-basis: 100%;
+    }
+  }
+
+  .field-meta label,
+  .field-meta .label {
     display: block;
     font-family: $font-sans;
     font-size: $font-size-body-sm;
