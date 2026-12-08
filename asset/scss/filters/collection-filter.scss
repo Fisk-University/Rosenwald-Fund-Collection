@@ -7,3 +7,10 @@
 .collection-filter h4{
         margin-bottom: 10px;
 }
+// Sub-collection labels on tablet and up (RWCF-887). Mobile is unchanged.
+@media screen and (min-width: $breakpoint-md) {
+    span.collection-label {
+        max-width: 9.5em;
+        display: inline-flex;
+    }
+}

@@ -227,7 +227,31 @@ if ($paginator && $totalResults > 0 && isset($query['page'])) {
         ?>
     </div>
 
-    <div class="search-filters-sidebar">
+    <?php
+    // Filters toggle (RWCF-887). On phones the panel starts closed behind this
+    // button; on tablet and up the button is hidden and the panel stays open.
+    // The count tells a visitor the results are filtered while it is closed.
+    $activeFilterCount = 0;
+    foreach (['collection', 'file_type'] as $filterKey) {
+        if (!empty($query[$filterKey])) {
+            $activeFilterCount += count(array_filter((array) $query[$filterKey], 'strlen'));
+        }
+    }
+    $dateStart = $query['date_start'] ?? '';
+    $dateEnd = $query['date_end'] ?? '';
+    if (($dateStart !== '' && (int) $dateStart !== 1910) || ($dateEnd !== '' && (int) $dateEnd !== 1950)) {
+        $activeFilterCount++;
+    }
+    $filtersLabel = $activeFilterCount
+        ? sprintf($translate('Filters (%d)'), $activeFilterCount)
+        : $translate('Filters');
+    ?>
+    <button type="button" class="search-filters-toggle" aria-expanded="true" aria-controls="search-filters-panel" hidden>
+        <span class="search-filters-toggle-label"><?php echo $escape($filtersLabel); ?></span>
+        <span class="search-filters-toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <div class="search-filters-sidebar" id="search-filters-panel">
         <?php 
         // Include the filter panel from SearchFilterPlus module
         $filterVars = [
@@ -246,6 +270,8 @@ if ($paginator && $totalResults > 0 && isset($query['page'])) {
         echo $this->partial('collection-filter/common/collection-filter.phtml');
         ?>
     </div>
+    <?php // Runs here, before first paint, so the panel never flashes open on phones. ?>
+    <script src="<?php echo $this->escapeHtmlAttr($this->assetUrl('js/mobile-filters.js')); ?>"></script>
     
     <?php 
     // Display search results
