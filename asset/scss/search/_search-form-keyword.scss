@@ -212,7 +212,11 @@
       }
     }
 
-    .clear-all-link {
+    .clear-all-link,
+    .advanced-search-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
       font-family: $font-sans;
       font-size: 14px;
       color: $color-link;
@@ -222,6 +226,17 @@
       &:hover {
         color: $btn-link-hover;
       }
+
+      &:focus-visible {
+        outline: 2px solid $color-accent;
+        outline-offset: 2px;
+      }
+    }
+
+    // Sits at the right end of the row, apart from the filter controls
+    .advanced-search-link {
+      margin-left: auto;
+      font-weight: $weight-medium;
     }
   }
 

@@ -4933,15 +4933,29 @@ section article > header > div p {
 .search-results-container .search-active-filters .filter-chip-x::after {
   transform: rotate(-45deg);
 }
-.search-results-container .search-active-filters .clear-all-link {
+.search-results-container .search-active-filters .clear-all-link,
+.search-results-container .search-active-filters .advanced-search-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   font-family: "Montserrat", sans-serif;
   font-size: 14px;
   color: #93340E;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.search-results-container .search-active-filters .clear-all-link:hover {
+.search-results-container .search-active-filters .clear-all-link:hover,
+.search-results-container .search-active-filters .advanced-search-link:hover {
   color: #B65934;
+}
+.search-results-container .search-active-filters .clear-all-link:focus-visible,
+.search-results-container .search-active-filters .advanced-search-link:focus-visible {
+  outline: 2px solid #B65934;
+  outline-offset: 2px;
+}
+.search-results-container .search-active-filters .advanced-search-link {
+  margin-left: auto;
+  font-weight: 500;
 }
 @media screen and (min-width: 576px) {
   .search-results-container {
