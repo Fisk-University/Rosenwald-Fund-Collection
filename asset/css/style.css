@@ -6007,6 +6007,174 @@ section article > header > div p {
 }
 
 /**
+ * Advanced item search (item/search)
+ *
+ * Styles Omeka's standard advanced search form. The form's markup comes from
+ * Omeka core, not this theme: each part is a .field with a .field-meta label,
+ * an optional .field-description and .inputs. Nothing here depends on
+ * template changes, so the page keeps working as Omeka updates the form.
+ */
+body.items.search #content > .container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+}
+body.items.search #content > .container > h2 {
+  font-family: "Sorts Mill Goudy", serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.15;
+  color: #442F2A;
+  text-transform: none;
+  margin: 0 0 20px;
+}
+body.items.search #content > .container .advanced-search-content {
+  background-color: #F6F0EB;
+  border: 1px solid #DCD0C9;
+  border-top: 4px solid #B65934;
+  border-radius: 4px;
+  padding: 8px 16px;
+}
+body.items.search #content > .container .field {
+  padding: 16px 0;
+  border-bottom: 1px solid #DCD0C9;
+}
+body.items.search #content > .container .field:last-child {
+  border-bottom: 0;
+}
+body.items.search #content > .container .field-meta label {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #442F2A;
+  margin: 0 0 4px;
+}
+body.items.search #content > .container .field-description {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  color: #706E61;
+  margin: 0 0 8px;
+}
+body.items.search #content > .container .inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+body.items.search #content > .container .inputs > select,
+body.items.search #content > .container .inputs > input[type=text],
+body.items.search #content > .container .inputs > input:not([type]),
+body.items.search #content > .container .value > select,
+body.items.search #content > .container .value > input[type=text],
+body.items.search #content > .container .value > input:not([type]) {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+body.items.search #content > .container .value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+body.items.search #content > .container .inputs:not(:has(.value)) {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+body.items.search #content > .container select,
+body.items.search #content > .container input[type=text],
+body.items.search #content > .container input:not([type]) {
+  height: 44px;
+  max-width: 100%;
+  padding: 0 10px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  color: #442F2A;
+  background-color: #FFFAFA;
+  border: 1.5px solid #947E72;
+  border-radius: 6px;
+}
+body.items.search #content > .container select:focus-visible,
+body.items.search #content > .container input[type=text]:focus-visible,
+body.items.search #content > .container input:not([type]):focus-visible {
+  outline: 2px solid #B65934;
+  outline-offset: 2px;
+  border-color: #653C2C;
+}
+body.items.search #content > .container button.add-value,
+body.items.search #content > .container button.remove-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  color: #653C2C;
+  background: #FFFAFA;
+  border: 1.5px solid #947E72;
+  border-radius: 6px;
+  cursor: pointer;
+}
+body.items.search #content > .container button.add-value:hover,
+body.items.search #content > .container button.remove-value:hover {
+  background: #F0D4C4;
+}
+body.items.search #content > .container button.add-value:focus-visible,
+body.items.search #content > .container button.remove-value:focus-visible {
+  outline: 2px solid #B65934;
+  outline-offset: 2px;
+}
+body.items.search #content > .container button.add-value {
+  align-self: flex-start;
+}
+body.items.search #content > .container #page-actions {
+  margin-top: 24px;
+}
+body.items.search #content > .container #page-actions input[type=submit],
+body.items.search #content > .container #page-actions button[type=submit] {
+  height: 48px;
+  padding: 0 32px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: #653C2C;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+body.items.search #content > .container #page-actions input[type=submit]:hover,
+body.items.search #content > .container #page-actions button[type=submit]:hover {
+  background-color: #7A5141;
+}
+body.items.search #content > .container #page-actions input[type=submit]:active,
+body.items.search #content > .container #page-actions button[type=submit]:active {
+  background-color: #A17756;
+}
+body.items.search #content > .container #page-actions input[type=submit]:focus-visible,
+body.items.search #content > .container #page-actions button[type=submit]:focus-visible {
+  outline: 2px solid #B65934;
+  outline-offset: 2px;
+}
+@media screen and (min-width: 576px) {
+  body.items.search #content > .container {
+    padding: 60px 30px 72px;
+  }
+  body.items.search #content > .container > h2 {
+    font-size: 36px;
+  }
+  body.items.search #content > .container .advanced-search-content {
+    padding: 8px 24px;
+  }
+}
+@media screen and (min-width: 768px) {
+  body.items.search #content > .container > h2 {
+    font-size: 40px;
+  }
+}
+
+/**
  * Header Section Styles
  */
 .item-header {
