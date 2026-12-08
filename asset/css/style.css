@@ -7322,6 +7322,75 @@ body.item.resource.show .skip-link:focus {
   font-family: "Montserrat", sans-serif;
 }
 
+/* Mobile filters toggle (RWCF-887)
+ * Phones: a "Filters" button opens and closes the panel, closed on load.
+ * Tablet and up ($breakpoint-md): no button, the panel is always open.
+ */
+.search-filters-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 16px 0;
+  padding: 10px 16px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #653C2C;
+  background: #FFFFFF;
+  border: 1px solid #947E72;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.search-filters-toggle[hidden] {
+  display: none;
+}
+.search-filters-toggle:hover {
+  background: #F8EEE9;
+}
+.search-filters-toggle:active {
+  background: #F3E4DE;
+}
+.search-filters-toggle:focus-visible {
+  outline: 2px solid #B65934;
+  outline-offset: 2px;
+}
+
+/* Chevron: points down when closed, up when open */
+.search-filters-toggle-icon {
+  width: 10px;
+  height: 10px;
+  margin-left: 12px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.search-filters-toggle[aria-expanded=true] .search-filters-toggle-icon {
+  transform: translateY(3px) rotate(-135deg);
+}
+
+@media screen and (max-width: 767.98px) {
+  .search-filters-sidebar.is-collapsed {
+    display: none;
+  }
+  /* The button already says "Filters" on phones */
+  .search-filters-toggle:not([hidden]) + .search-filters-sidebar .date-range-filter h3 {
+    display: none;
+  }
+}
+@media screen and (min-width: 768px) {
+  .search-filters-toggle {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-filters-toggle-icon {
+    transition: none;
+  }
+}
 .file-type-filter h4 {
   font-family: "Montserrat", sans-serif;
   font-size: 18px;
@@ -7339,4 +7408,11 @@ body.item.resource.show .skip-link:focus {
 }
 .collection-filter h4 {
   margin-bottom: 10px;
+}
+
+@media screen and (min-width: 768px) {
+  span.collection-label {
+    max-width: 9.5em;
+    display: inline-flex;
+  }
 }
