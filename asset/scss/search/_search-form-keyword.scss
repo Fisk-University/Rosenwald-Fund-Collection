@@ -1,286 +1,287 @@
+@use 'sass:color';
+
 /**
- * Unified Search Forms Styles
- * Styles for keyword search form
+ * Search results header and search box
+ *
+ * "Search results" label, the search as a serif page title, then a card with
+ * a tape-colored top edge holding one joined search bar (icon, input and
+ * button), and the active filter chips under it.
  */
 
 // Search Results Container (Main wrapper)
 .search-results-container {
-    position: relative;
-    padding: 30px 20px 0 20px;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+  position: relative;
+  padding: 30px 20px 0 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
 
-  // Search Results Title/Header
-  .search-results-title {
-    position: relative;
-    display: inline-block;
+  // Label and title
+  .search-results-heading {
+    margin: 0 0 16px;
+  }
+
+  .search-results-eyebrow {
     font-family: $font-sans;
+    font-size: 12px;
     font-weight: $weight-semibold;
-    color: $color-heading;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    font-size: 16px;            // XS
-    margin: 0 0 14px;
-    max-width: 90%;
+    color: $color-link;
+    margin: 0 0 6px;
   }
 
-  // Search Form Wrapper
+  .search-results-title {
+    font-family: $font-serif;
+    font-weight: $weight-regular;
+    font-size: 30px;
+    line-height: 1.15;
+    color: $color-heading;
+    margin: 0;
+    text-transform: none;
+    overflow-wrap: anywhere;
+  }
+
   .search-form-wrapper {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
 
-  // Keyword Search Container
-  .keyword-search-container {
+  // The card: tape edge on top (keyword and location forms both get it)
+  .keyword-search-container,
+  .search-form-wrapper .search-form-container.location-search-container {
+    position: relative;
     background-color: $color-search-bg;
-    max-width: 1000px;
-    width: 100%;
-    min-height: 100px;
-    height: auto;
     border: 1px solid $color-divider;
-    border-radius: 3px;
-    padding-left: 10px;
-    margin: 0 auto;
+    border-top: 8px solid $color-tape;
+    border-radius: 4px;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+  }
 
-    // Keyword Search Form
+  .keyword-search-container {
+    padding: 20px 16px;
+
     .keyword-search-form {
-      max-width: 320px;
+      max-width: 640px;
       width: 100%;
-      margin-left: 0;
-      margin-bottom: 24px;
+      margin: 0;
 
       .search-field-group {
-        display: flex;
-        flex-direction: column;
+        display: block;
+      }
 
-        // Search Label
-        .search-label {
-          font-family: $font-sans;
-          font-size: 14px; // Mobile size
-          font-weight: $weight-medium;
-          color: $color-heading;
-          margin-top: 20px;
+      // One joined bar: icon, input, button
+      .search-input-wrapper {
+        display: flex;
+        align-items: stretch;
+        height: 50px;
+        background: $color-white;
+        border: 1.5px solid $color-primary;
+        border-radius: 6px;
+        overflow: hidden;
+
+        &:focus-within {
+          outline: 2px solid $color-accent;
+          outline-offset: 2px;
         }
 
-        // Input Wrapper
-        .search-input-wrapper {
-          display: flex;
-          align-items: flex-start;
-          flex-wrap: wrap;
-          gap: 10px;
+        .search-input-icon {
+          flex: 0 0 auto;
+          width: 18px;
+          margin: 0 4px 0 14px;
+          align-self: center;
+          height: 18px;
+          background-color: $color-input-border;
+          // Magnifying glass, drawn as a mask so it takes the color above
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L20 20'/%3E%3C/svg%3E") center / contain no-repeat;
+          -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L20 20'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
 
-          // Text Input
-          .search-text-input {
-            flex: 1;
-            height: 45px; // Mobile size
-            padding: 0 20px;
-            font-family: $font-sans;
-            font-size: 14px; // Mobile size
-            background-color: $color-white;
-            border: 1px solid $color-input-border;
-            border-radius: 4px;
+        .search-text-input {
+          flex: 1 1 auto;
+          min-width: 0;
+          height: auto;
+          padding: 0 10px;
+          font-family: $font-sans;
+          font-size: 16px;
+          color: $color-heading;
+          background: transparent;
+          border: 0;
+          border-radius: 0;
 
-            &::placeholder {
-              color: $color-body;
-              font-weight: $weight-regular;
-            }
-
-            &:focus {
-              outline: none;
-              border-color: $color-input-border;
-            }
+          &::placeholder {
+            color: $color-body;
+            opacity: 0.8;
           }
 
-          // Search Button
-          .search-submit-btn {
-            height: 45px; // Mobile size
-            padding: 0 30px; // Mobile padding
-            font-family: $font-sans;
-            font-size: 14px; // Mobile size
-            font-weight: 500;
-            color: $color-white;
-            background-color: $color-primary;
-            border: none;
-            border-radius: 1px;
-            cursor: pointer;
-            white-space: nowrap;
+          &:focus {
+            outline: none;
+          }
+        }
 
-            &:hover {
-              background-color: $btn-primary-hover;
-            }
+        .search-submit-btn {
+          flex: 0 0 auto;
+          height: auto;
+          padding: 0 18px;
+          font-family: $font-sans;
+          font-size: 15px;
+          font-weight: $weight-semibold;
+          color: $color-white;
+          background-color: $color-primary;
+          border: 0;
+          border-radius: 0;
+          cursor: pointer;
+          white-space: nowrap;
 
-            &:active {
-              transform: translateY(1px);
-            }
+          &:hover {
+            background-color: $btn-primary-hover;
+          }
+
+          &:active {
+            background-color: $btn-primary-pressed;
           }
         }
       }
     }
   }
 
-  // Mobile - 576px
+  // Filter chips and "Clear all" under the bar
+  .search-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 14px;
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 4px 12px;
+      font-family: $font-sans;
+      font-size: 14px;
+      font-weight: $weight-medium;
+      color: $color-heading;
+      background: $color-tape;
+      border-radius: 999px;
+      text-decoration: none;
+
+      &:hover {
+        background: color.adjust($color-tape, $lightness: -6%);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $color-accent;
+        outline-offset: 2px;
+      }
+    }
+
+    // Small "x" made of two lines
+    .filter-chip-x {
+      position: relative;
+      width: 10px;
+      height: 10px;
+
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        top: 4px;
+        left: -1px;
+        width: 12px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 1px;
+        transform: rotate(45deg);
+      }
+
+      &::after {
+        transform: rotate(-45deg);
+      }
+    }
+
+    .clear-all-link {
+      font-family: $font-sans;
+      font-size: 14px;
+      color: $color-link;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: $btn-link-hover;
+      }
+    }
+  }
+
+  // 576px
   @media screen and (min-width: $breakpoint-sm) {
     padding: 60px 30px 0 30px;
     max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
 
     .search-results-title {
-      max-width: 600px;
-      font-size: 18px;
-      margin: 0 auto 10px;
-      //padding: 0 30px;
-    }
-
-    .search-form-wrapper {
-        padding:0;
-        max-width: 600px;
-      //padding: 30px 30px;
+      font-size: 36px;
     }
 
     .keyword-search-container {
-        padding-left: 20px;
-      .keyword-search-form {
-        max-width: 600px;
+      padding: 24px;
 
-        .search-field-group {
-          .search-label {
-            font-size: 16px;
-          }
+      .keyword-search-form .search-input-wrapper {
+        height: 54px;
 
-          .search-input-wrapper {
-            max-width: 450px;
-            .search-text-input {
-              font-size: 16px;
-              height: 50px;
-            }
+        .search-text-input {
+          font-size: 17px;
+        }
 
-            .search-submit-btn {
-              font-size: 16px;
-              height: 50px;
-              padding: 0 40px;
-            }
-          }
+        .search-submit-btn {
+          padding: 0 32px;
+          font-size: 16px;
         }
       }
     }
   }
 
-  // Tablet - 768px
+  // 768px
   @media screen and (min-width: $breakpoint-md) {
     padding: 60px 80px 0 80px;
     max-width: 900px;
-    margin-left: auto;
-    margin-right: auto;
 
     .search-results-title {
-      font-size: 22px;
-      padding: 0;
-      max-width: 1000px;
+      font-size: 40px;
     }
 
     .search-form-wrapper {
-      max-width: 1000px;
       margin: 0 auto 30px;
-      padding: 0;
-    }
-
-    .keyword-search-container {
-      .keyword-search-form {
-        .search-field-group {
-          .search-label {
-            font-size: 16px;
-          }
-
-          .search-input-wrapper {
-            .search-text-input {
-              font-size: 16px;
-              height: 50px;
-            }
-
-            .search-submit-btn {
-              font-size: 16px;
-              height: 50px;
-              padding: 0 40px;
-            }
-          }
-        }
-      }
     }
   }
 
-  // Desktop - 992px
+  // 992px
   @media screen and (min-width: $breakpoint-lg) {
-    padding: 60px 80px 0 80px;
     max-width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
 
     .search-results-title {
-      max-width: 1000px;
-    }
-
-    .search-form-wrapper {
-      max-width: 1000px;
+      font-size: 44px;
     }
 
     .keyword-search-container {
-      .keyword-search-form {
-        max-width: 500px;
-
-        .search-field-group {
-          .search-label {
-            font-size: 18px;
-          }
-
-          .search-input-wrapper {
-            .search-text-input {
-              font-size: 18px;
-              height: 55px;
-            }
-
-            .search-submit-btn {
-              font-size: 18px;
-              height: 55px;
-              padding: 0 50px;
-            }
-          }
-        }
-      }
+      padding: 28px 32px;
     }
   }
 
-  // Extra Large - 1200px
+  // 1200px
   @media screen and (min-width: $breakpoint-xl) {
     max-width: 1200px;
-
-    .search-form-wrapper {
-      max-width: 1200px;
-    }
-
-    .keyword-search-container {
-      max-width: 1200px;
-
-      .keyword-search-form {
-        .search-field-group {
-          .search-label {
-            font-size: 20px;
-          }
-
-          .search-input-wrapper {
-            .search-text-input {
-              font-size: 16px;
-              height: 50px;
-            }
-
-            .search-submit-btn {
-              font-size: 16px;
-              height: 50px;
-              padding: 0 40px;
-            }
-          }
-        }
-      }
-    }
   }
 }
 

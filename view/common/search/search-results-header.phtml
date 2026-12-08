@@ -1,17 +1,44 @@
 <?php
 /**
  * Search Results Header
- * Displays a static "You Searched for:" header
+ *
+ * A small "Search results" label, then the search as the page title, for
+ * example: Results for "chicago". The search box follows (keyword or
+ * location form). The active filter chips render separately, through
+ * common/search/search-active-filters.phtml, under the search box.
+ *
+ * Title by search type:
+ * - keyword:  Results for "term"
+ * - location: Results for County, State
+ * - none:     the fund's name when the list is one item set, otherwise
+ *             "Browse the collection"
  */
 
 $translate = $this->plugin('translate');
 $escape = $this->plugin('escapeHtml');
 
-// Get variables from parent
 $searchContext = isset($searchContext) ? $searchContext : [];
-$totalResults = isset($totalResults) ? $totalResults : 0;
+$browseTitle = isset($browseTitle) ? (string) $browseTitle : '';
+$type = $searchContext['type'] ?? 'none';
+
+$eyebrow = $translate('Search results');
+if ($type === 'keyword' && ($searchContext['searchTerm'] ?? '') !== '') {
+    $title = sprintf($translate('Results for “%s”'), $searchContext['searchTerm']);
+} elseif ($type === 'location') {
+    $place = implode(', ', array_filter([
+        (string) ($searchContext['searchCounty'] ?? ''),
+        (string) ($searchContext['searchState'] ?? ''),
+    ], 'strlen'));
+    $title = $place !== '' ? sprintf($translate('Results for %s'), $place) : $translate('Results by location');
+} else {
+    $eyebrow = $translate('Browse');
+    $title = ($browseTitle !== '' && $browseTitle !== $translate('Search results'))
+        ? $browseTitle
+        : $translate('Browse the collection');
+}
 ?>
 
-<h2 class="search-results-title">
-    <?php echo $translate('You Searched for:'); ?>
-</h2>
+<div class="search-results-heading">
+    <p class="search-results-eyebrow"><?php echo $escape($eyebrow); ?></p>
+    <h1 class="search-results-title"><?php echo $escape($title); ?></h1>
+</div>
