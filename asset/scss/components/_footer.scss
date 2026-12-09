@@ -44,10 +44,13 @@
       gap: $space-md;
       margin-bottom: -2px;
 
+      // Same idea as the header logo: each logo fits a box and keeps its shape.
       img {
-        height: 42.4px;
-        width: auto;
         display: block;
+        width: auto;
+        height: auto;
+        max-height: 48px;
+        max-width: 160px;
       }
 
       .placeholder-logo {
@@ -185,7 +188,6 @@
 
   .footer-logos img {
     max-width: 40%;
-    height: auto;
   }
 
   .footer-description {

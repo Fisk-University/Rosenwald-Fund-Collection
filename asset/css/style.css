@@ -700,13 +700,18 @@ input[type=text]:focus, select:focus {
   -moz-osx-font-smoothing: grayscale;
 }
 .site-header .site-logo {
+  flex: 0 0 auto;
+  align-self: center;
   display: flex;
   align-items: center;
-  margin-top: 20px;
+  margin-top: 0;
 }
 .site-header .site-logo img {
+  display: block;
+  width: auto;
   height: auto;
-  width: 110px;
+  max-width: 240px;
+  max-height: 64px;
 }
 .site-header .main-nav {
   flex: 1;
@@ -917,9 +922,6 @@ input[type=text]:focus, select:focus {
     max-width: 1200px;
     padding: 0 32px;
   }
-  .site-header .site-logo {
-    margin-top: 13px;
-  }
   .site-header .site-search {
     max-width: 300px;
     margin-top: 23px;
@@ -934,9 +936,6 @@ input[type=text]:focus, select:focus {
 @media (min-width: 992px) and (max-width: 1199px) {
   .site-header .header-inner {
     padding: 0 16px;
-  }
-  .site-header .site-logo {
-    margin-top: 14px;
   }
   .site-header .site-search {
     max-width: 240px;
@@ -959,8 +958,9 @@ input[type=text]:focus, select:focus {
     flex-wrap: wrap;
     padding: 8px 16px 12px 16px;
   }
-  .site-header .site-logo {
-    margin-top: 0px;
+  .site-header .site-logo img {
+    max-width: 200px;
+    max-height: 56px;
   }
   .site-header .site-search {
     max-width: 200px;
@@ -991,12 +991,12 @@ input[type=text]:focus, select:focus {
     align-items: stretch;
   }
   .site-header .site-logo {
-    margin-top: 0;
+    align-self: flex-start;
     margin-bottom: 16px;
   }
   .site-header .site-logo img {
-    height: auto;
-    width: 110px;
+    max-width: 170px;
+    max-height: 48px;
   }
   .site-header .mobile-nav-toggle {
     display: block;
@@ -1181,9 +1181,11 @@ input[type=text]:focus, select:focus {
   margin-bottom: -2px;
 }
 .footer .footer-left .footer-logos img {
-  height: 42.4px;
-  width: auto;
   display: block;
+  width: auto;
+  height: auto;
+  max-height: 48px;
+  max-width: 160px;
 }
 .footer .footer-left .footer-logos .placeholder-logo {
   background-color: #ffffff;
@@ -1297,7 +1299,6 @@ input[type=text]:focus, select:focus {
   }
   .footer .footer-logos img {
     max-width: 40%;
-    height: auto;
   }
   .footer .footer-description {
     font-size: 16px;
