@@ -175,7 +175,7 @@ Rosenwald-Fund-Collection/
 
 ## License
 
-This module is published under the [Server Side Public License (SSPL-1.0)](https://www.mongodb.com/legal/licensing/server-side-public-license).
+This theme is published under the [GNU General Public License, version 3 (GPLv3)](https://www.gnu.org/licenses/gpl-3.0.html). See [LICENSE](LICENSE) for the full text.
 
 ---
 
