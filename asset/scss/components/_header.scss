@@ -41,6 +41,8 @@
     display: flex;
     align-items: center;
     margin-top: 0;
+    // Hold the header at the same height whatever the logo's shape.
+    min-height: $logo-max-height;
 
     img {
       display: block;
@@ -349,9 +351,13 @@
       padding: 8px 16px 12px 16px;;
     }
 
-    .site-logo img {
-      max-width: $logo-max-width-tablet;
-      max-height: $logo-max-height-tablet;
+    .site-logo {
+      min-height: $logo-max-height-tablet;
+
+      img {
+        max-width: $logo-max-width-tablet;
+        max-height: $logo-max-height-tablet;
+      }
     }
 
     .site-search {
@@ -391,6 +397,7 @@
 
     .site-logo {
       align-self: flex-start;
+      min-height: $logo-max-height-mobile;
       margin-bottom: $space-md;
 
       img {
