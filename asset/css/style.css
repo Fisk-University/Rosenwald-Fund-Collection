@@ -1202,6 +1202,12 @@ input[type=text]:focus, select:focus {
   color: #56352D;
   line-height: 175%;
 }
+.footer .footer-left .footer-description p {
+  margin: 0;
+}
+.footer .footer-left .footer-description p + p {
+  margin-top: 8px;
+}
 .footer .footer-columns {
   width: 552px;
   height: 265px;

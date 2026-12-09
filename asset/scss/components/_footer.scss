@@ -68,6 +68,15 @@
       font-size: $font-size-body-sm;
       color: $color-body;
       line-height: $lh-body;
+
+      // The Footer Content setting is rich text, so it arrives wrapped in <p>.
+      p {
+        margin: 0;
+      }
+
+      p + p {
+        margin-top: $space-sm;
+      }
     }
   }
 
