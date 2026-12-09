@@ -711,7 +711,7 @@ input[type=text]:focus, select:focus {
   width: auto;
   height: auto;
   max-width: 240px;
-  max-height: 64px;
+  max-height: 72px;
 }
 .site-header .main-nav {
   flex: 1;
@@ -960,7 +960,7 @@ input[type=text]:focus, select:focus {
   }
   .site-header .site-logo img {
     max-width: 200px;
-    max-height: 56px;
+    max-height: 60px;
   }
   .site-header .site-search {
     max-width: 200px;
@@ -996,7 +996,7 @@ input[type=text]:focus, select:focus {
   }
   .site-header .site-logo img {
     max-width: 170px;
-    max-height: 48px;
+    max-height: 52px;
   }
   .site-header .mobile-nav-toggle {
     display: block;
