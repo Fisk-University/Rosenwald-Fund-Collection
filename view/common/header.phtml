@@ -10,9 +10,10 @@ $topLevelLabels = ['Home', 'All Funds', 'About', 'Contact'];
   <div class="header-inner">
 
     <!-- Site Logo -->
-    <a href="<?= $site->url(); ?>" class="site-logo" aria-label="<?= $escape($siteTitle); ?>">
-      <?php if ($this->themeSetting('logo')): ?>
-        <img src="<?= $this->themeSettingAssetUrl('logo'); ?>" alt="<?= $escape($siteTitle); ?>">
+    <?php $logo = $this->themeSettingAsset('logo'); ?>
+    <a href="<?= $site->url(); ?>" class="site-logo" aria-label="<?= $escape(sprintf($this->translate('%s home'), $siteTitle)); ?>">
+      <?php if ($logo): ?>
+        <img src="<?= $escape($logo->assetUrl()); ?>" alt="<?= $escape((string) $logo->altText()); ?>">
       <?php else: ?>
         <span class="text-logo"><?= $escape($siteTitle); ?></span>
       <?php endif; ?>

@@ -1,17 +1,34 @@
 <?php
 // footer.phtml for Rosenwald Fund theme
+// Logos and the description come from the theme settings (Sites > Theme).
+$escape = $this->plugin('escapeHtml');
 ?>
 
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-left">
+      <?php
+      $footerLogos = [];
+      foreach (['footer_logo_1', 'footer_logo_2'] as $footerLogoSetting) {
+          $footerLogo = $this->themeSettingAsset($footerLogoSetting);
+          if ($footerLogo) {
+              $footerLogos[] = $footerLogo;
+          }
+      }
+      $footerContent = $this->themeSetting('footer');
+      ?>
+      <?php if ($footerLogos): ?>
       <div class="footer-logos">
-        <img src="<?= $this->assetUrl('img/fisk.png'); ?>" alt="Fisk University Logo">
-        <img src="<?= $this->assetUrl('img/Melon_Logo.png'); ?>" alt="Mellon Foundation Logo">
+        <?php foreach ($footerLogos as $footerLogo): ?>
+        <img src="<?= $escape($footerLogo->assetUrl()); ?>" alt="<?= $escape((string) $footerLogo->altText()); ?>">
+        <?php endforeach; ?>
       </div>
+      <?php endif; ?>
+      <?php if ($footerContent): ?>
       <div class="footer-description">
-        The Mellon funded Forging Future Pathways Project preserves and shares the Rosenwald Fund Collection via Fisk University's Franklin Library.
+        <?= $footerContent; ?>
       </div>
+      <?php endif; ?>
     </div>
 
     <div class="footer-columns">

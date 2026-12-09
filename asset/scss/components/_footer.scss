@@ -44,10 +44,13 @@
       gap: $space-md;
       margin-bottom: -2px;
 
+      // Same idea as the header logo: each logo fits a box and keeps its shape.
       img {
-        height: 42.4px;
-        width: auto;
         display: block;
+        width: auto;
+        height: auto;
+        max-height: 48px;
+        max-width: 160px;
       }
 
       .placeholder-logo {
@@ -68,6 +71,15 @@
       font-size: $font-size-body-sm;
       color: $color-body;
       line-height: $lh-body;
+
+      // The Footer Content setting is rich text, so it arrives wrapped in <p>.
+      p {
+        margin: 0;
+      }
+
+      p + p {
+        margin-top: $space-sm;
+      }
     }
   }
 
@@ -176,7 +188,6 @@
 
   .footer-logos img {
     max-width: 40%;
-    height: auto;
   }
 
   .footer-description {

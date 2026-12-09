@@ -34,13 +34,22 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  // Any logo shape fits the same box: see $logo-max-* in _variables.scss.
   .site-logo {
+    flex: 0 0 auto;
+    align-self: center;
     display: flex;
     align-items: center;
-    margin-top: 20px;
+    margin-top: 0;
+    // Hold the header at the same height whatever the logo's shape.
+    min-height: $logo-max-height;
+
     img {
+      display: block;
+      width: auto;
       height: auto;
-      width: 110px;
+      max-width: $logo-max-width;
+      max-height: $logo-max-height;
     }
   }
 
@@ -291,9 +300,6 @@
       max-width: 1200px;
       padding: 0 $space-lg;
     }
-    .site-logo {
-      margin-top: 13px;
-    }
 
     .site-search {
       max-width: 300px;
@@ -315,9 +321,6 @@
   .site-header {
     .header-inner {
       padding: 0 $space-md;
-    }
-    .site-logo {
-      margin-top: 14px;
     }
 
     .site-search {
@@ -349,7 +352,12 @@
     }
 
     .site-logo {
-      margin-top: 0px; // Adjusted for better centering on tablets
+      min-height: $logo-max-height-tablet;
+
+      img {
+        max-width: $logo-max-width-tablet;
+        max-height: $logo-max-height-tablet;
+      }
     }
 
     .site-search {
@@ -388,12 +396,13 @@
     }
 
     .site-logo {
-      margin-top: 0;
+      align-self: flex-start;
+      min-height: $logo-max-height-mobile;
       margin-bottom: $space-md;
-      
+
       img {
-        height: auto;
-        width: 110px;
+        max-width: $logo-max-width-mobile;
+        max-height: $logo-max-height-mobile;
       }
     }
 
@@ -554,11 +563,6 @@
     .site-logo {
       margin-top: 6px; // Fine-tune for smaller screens
       margin-bottom: 10px;
-      
-      img {
-        height: auto;
-        width: 100px;
-      }
     }
     
     .mobile-nav-toggle {
