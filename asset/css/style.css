@@ -1122,10 +1122,6 @@ input[type=text]:focus, select:focus {
     margin-top: 6px;
     margin-bottom: 10px;
   }
-  .site-header .site-logo img {
-    height: auto;
-    width: 100px;
-  }
   .site-header .mobile-nav-toggle {
     top: 16px;
     right: 8px;
