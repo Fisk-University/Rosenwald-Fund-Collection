@@ -8,39 +8,16 @@ $escape    = $this->plugin('escapeHtml');
 $api       = $this->api();
 
 /**
- * Resolve the two property terms (supports URL detection, site/global settings, and safe fallback).
+ * Resolve the two property terms from site/global settings, with rfc:state and
+ * rfc:county as the fallback. The search URL is not used here: any property a URL
+ * named used to get its own cache file, so typos and crawler URLs piled up empty ones.
  * Returns array [$termOne, $termTwo, $propIdOne, $propIdTwo]
  */
 $resolveTerms = function() use ($api) {
-    $params   = $this->params()->fromQuery();
     $termOne  = null;
     $termTwo  = null;
     $idOne    = null;
     $idTwo    = null;
-
-    // 1) Detect from current URL (works with term strings or numeric property IDs)
-    if (!empty($params['property']) && is_array($params['property'])) {
-        foreach ($params['property'] as $cond) {
-            $prop = $cond['property'] ?? null;
-            if ($prop === null || $prop === '') continue;
-
-            if (ctype_digit((string)$prop)) {
-                // Numeric id -> term
-                try {
-                    $p = $api->read('properties', (int)$prop)->getContent();
-                    $propTerm = $p ? $p->term() : null;
-                } catch (\Exception $e) { $propTerm = null; }
-                if ($propTerm) {
-                    if ($termOne === null) { $termOne = $propTerm; $idOne = (int)$prop; }
-                    elseif ($termTwo === null && $propTerm !== $termOne) { $termTwo = $propTerm; $idTwo = (int)$prop; }
-                }
-            } else {
-                // Already a term ("prefix:local_name")
-                if ($termOne === null) { $termOne = (string)$prop; }
-                elseif ($termTwo === null && $prop !== $termOne) { $termTwo = (string)$prop; }
-            }
-        }
-    }
 
     // 2) Fill from settings if missing
     $termOne  = $termOne ?? ($this->siteSetting('unitedsearch.dualprop.term_one')  ?: $this->setting('unitedsearch.dualprop.term_one')  ?: null);
