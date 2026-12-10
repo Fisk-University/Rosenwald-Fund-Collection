@@ -14,7 +14,7 @@ LOG_DIR="/backup/logs/themes"
 # BACKUP_DIR is dynamic (changes with each deployment tag)
 BACKUP_DIR="/backup/Rosenwald/themes/${THEME_NAME}_${TAG}"
 DEST_PATH="/var/www/html/omeka-s/themes/$THEME_NAME"
-SRC_PATH="/tmp/deployed-theme"
+SRC_PATH="${3:-/tmp/deployed-theme}"  # the unpacked release; the SSM command passes its own temp folder
 
 # Create backup and log folder if they don't exist
 mkdir -p "$LOG_DIR" "$BACKUP_DIR"
@@ -57,7 +57,8 @@ if [ "$FAIL" == "1" ]; then
 fi
 
 # Cleanup + Uploads
-rm -rf /tmp/theme-artifact.zip /tmp/deployed-theme
+# The SSM command removes its own temp folder when it ends. Old-style runs used fixed paths:
+if [ "$SRC_PATH" = "/tmp/deployed-theme" ]; then rm -rf /tmp/theme-artifact.zip /tmp/deployed-theme; fi
 aws s3 cp "$LOG_FILE" "s3://${S3_BUCKET}/${ENV}/logs/themes/${THEME_NAME}_deploy_${TAG}.log"
 aws s3 cp --recursive "$BACKUP_DIR/" "s3://${S3_BUCKET}/${ENV}/backups/themes/${THEME_NAME}_${TAG}/"
 
