@@ -9,6 +9,39 @@ if (!preg_match('#^https://#i', $signupUrl)) {
     $signupUrl = '';
 }
 $signupText = trim((string) $this->themeSetting('newsletter_footer_text')) ?: 'Subscribe';
+
+// Footer link columns: theme settings "Footer column 1/2/3". First line is the heading, then one
+// link per line as "Label | address". An address starting with / is a page on this site
+// (/page/privacy); one starting with https:// opens in a new tab. An empty setting uses the
+// column below. The Subscribe link always follows the first column's links.
+$defaultColumns = [
+    "Main\nHome | /\nSchool Fund | /page/school-fund\nAbout | /page/about\nContact | https://www.fisk.edu/academics/library/special-collection-and-archives/\nPrivacy | /page/privacy",
+    "Collection\nSchool Fund | /page/school-fund\nFellowships | /page/fellowship-fund\nPhotographs | /page/photographs-clippings\nAdministrative | /page/administrative\nRosenwald Family | /page/rosenwald-family\nStudies | /page/studies-publications",
+    "Resources\nFranklin Library | https://www.fisk.edu/academics/library/\nFisk University | https://www.fisk.edu/\nFacebook | https://www.facebook.com/p/RosenwaldArchiveFisk-61572898960677/\nInstagram | https://www.instagram.com/rosenwald.archive.fisk/?igsh=amZ3bHpmejRuODBj#\nLinkedIn | https://www.linkedin.com/in/julius-rosenwald-fund-archive-franklin-library-at-fisk-university-173786352",
+];
+$siteUrl = rtrim($site->url(), '/');
+$footerColumns = [];
+foreach ($defaultColumns as $i => $defaultColumn) {
+    $text = trim((string) $this->themeSetting('footer_column_' . ($i + 1)));
+    $lines = array_values(array_filter(array_map('trim', preg_split('/\R/', $text !== '' ? $text : $defaultColumn)), 'strlen'));
+    if (!$lines) {
+        continue;
+    }
+    $column = ['heading' => array_shift($lines), 'links' => []];
+    foreach ($lines as $line) {
+        $parts = array_map('trim', explode('|', $line, 2));
+        if (count($parts) !== 2 || $parts[0] === '' || $parts[1] === '') {
+            continue;
+        }
+        [$label, $address] = $parts;
+        if ($address[0] === '/') {
+            $column['links'][] = ['label' => $label, 'href' => $address === '/' ? $site->url() : $siteUrl . $address, 'external' => false];
+        } elseif (preg_match('#^(https?://|mailto:)#i', $address)) {
+            $column['links'][] = ['label' => $label, 'href' => $address, 'external' => stripos($address, 'mailto:') !== 0];
+        }
+    }
+    $footerColumns[] = $column;
+}
 ?>
 
 <footer class="footer">
@@ -39,36 +72,17 @@ $signupText = trim((string) $this->themeSetting('newsletter_footer_text')) ?: 'S
     </div>
 
     <div class="footer-columns">
+      <?php foreach ($footerColumns as $columnIndex => $column): ?>
       <div class="footer-column">
-        <h4>Main</h4>
-        <a href="<?= $site->url(); ?>">Home</a>
-        <a href="<?= $site->url() . '/page/school-fund'; ?>">School Fund</a>
-        <a href="<?= $site->url() . '/page/about'; ?>">About</a>
-        <a href="https://www.fisk.edu/academics/library/special-collection-and-archives/" target="_blank">Contact</a>
-        <a href="<?= $site->url() . '/page/privacy'; ?>">Privacy</a>
-        <?php if ($signupUrl !== ''): ?>
+        <h4><?= $escape($column['heading']); ?></h4>
+        <?php foreach ($column['links'] as $link): ?>
+        <a href="<?= $escape($link['href']); ?>"<?= $link['external'] ? ' target="_blank" rel="noopener"' : ''; ?>><?= $escape($link['label']); ?></a>
+        <?php endforeach; ?>
+        <?php if ($columnIndex === 0 && $signupUrl !== ''): ?>
         <a class="footer-signup" href="<?= $escape($signupUrl); ?>" target="_blank" rel="noopener" aria-label="<?= $escape($signupText . ' ' . $this->translate('to the newsletter (opens a form in a new tab)')); ?>"><?= $escape($signupText); ?></a>
         <?php endif; ?>
       </div>
-
-      <div class="footer-column">
-        <h4>Collection</h4>
-        <a href="<?= $site->url() . '/page/school-fund'; ?>">School Fund</a>
-        <a href="<?= $site->url() . '/page/fellowship-fund'; ?>">Fellowships</a>
-        <a href="<?= $site->url() . '/page/photographs-clippings'; ?>">Photographs</a>
-        <a href="<?= $site->url() . '/page/administrative'; ?>">Administrative</a>
-        <a href="<?= $site->url() . '/page/rosenwald-family'; ?>">Rosenwald Family</a>
-        <a href="<?= $site->url() . '/page/studies-publications'; ?>">Studies</a>
-      </div>
-
-      <div class="footer-column">
-        <h4>RESOURCES</h4>
-        <a href="https://www.fisk.edu/academics/library/" target="_blank">Franklin Library</a>
-        <a href="https://www.fisk.edu/" target="_blank">Fisk University</a>
-        <a href="https://www.facebook.com/p/RosenwaldArchiveFisk-61572898960677/" target="_blank">Facebook</a>
-        <a href="https://www.instagram.com/rosenwald.archive.fisk/?igsh=amZ3bHpmejRuODBj#" target="_blank">Instagram</a>
-        <a href="https://www.linkedin.com/in/julius-rosenwald-fund-archive-franklin-library-at-fisk-university-173786352" target="_blank">LinkedIn</a>
-      </div>
+      <?php endforeach; ?>
     </div>
   </div>
 </footer>
