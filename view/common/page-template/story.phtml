@@ -4,7 +4,7 @@
  *
  * Header (breadcrumb, "Story N of 6", title, lead-in, byline) comes from the page title,
  * its place in the menu and its "Page metadata" block. The page's other blocks follow in
- * order, then the signup band and the link to the next story.
+ * order, then the signup band and the links to the previous and next stories.
  */
 require_once __DIR__ . '/../story/story-data.php';
 
@@ -72,24 +72,38 @@ $byline = rwcfStoryMeta($page, 'credits');
 
 <?php echo $this->partial('common/story/signup'); ?>
 
-<?php if ($next): ?>
-<nav class="story-next" aria-label="<?php echo $escape($this->translate('Next story')); ?>">
-  <a class="story-next__link" href="<?php echo $escape($next->siteUrl()); ?>">
-    <span class="story-next__text">
-      <span class="story-kicker"><?php echo $escape(sprintf($this->translate('Next · Story %1$d of %2$d'), $position + 2, $total)); ?></span>
-      <span class="story-next__title"><?php echo $escape($next->title()); ?></span>
-    </span>
-    <span class="story-next__arrow" aria-hidden="true">→</span>
-  </a>
-</nav>
-<?php elseif ($stories['index']): ?>
-<nav class="story-next" aria-label="<?php echo $escape($this->translate('All stories')); ?>">
-  <a class="story-next__link" href="<?php echo $escape($stories['index']->siteUrl()); ?>">
-    <span class="story-next__text">
-      <span class="story-kicker"><?php echo $escape($this->translate('All stories')); ?></span>
-      <span class="story-next__title"><?php echo $escape($stories['index']->title()); ?></span>
-    </span>
-    <span class="story-next__arrow" aria-hidden="true">→</span>
-  </a>
+<?php
+// Previous and next story. The first story's back link and the last story's forward link go to the Stories list.
+$links = [];
+if ($position !== null) {
+    $prev = $position > 0 ? $stories['stories'][$position - 1] : null;
+    if ($prev) {
+        $links[] = ['prev', $prev->siteUrl(), sprintf($this->translate('Previous · Story %1$d of %2$d'), $position, $total), $prev->title()];
+    } elseif ($stories['index']) {
+        $links[] = ['prev', $stories['index']->siteUrl(), $this->translate('All stories'), $stories['index']->title()];
+    }
+    if ($next) {
+        $links[] = ['next', $next->siteUrl(), sprintf($this->translate('Next · Story %1$d of %2$d'), $position + 2, $total), $next->title()];
+    } elseif ($stories['index']) {
+        $links[] = ['next', $stories['index']->siteUrl(), $this->translate('All stories'), $stories['index']->title()];
+    }
+}
+?>
+<?php if ($links): ?>
+<nav class="story-next" aria-label="<?php echo $escape($this->translate('More stories')); ?>">
+  <ul class="story-next__list" role="list">
+    <?php foreach ($links as [$dir, $url, $kicker, $title]): ?>
+    <li class="story-next__item story-next__item--<?php echo $dir; ?>">
+      <a class="story-next__link" href="<?php echo $escape($url); ?>"<?php echo $dir === 'prev' ? ' rel="prev"' : ' rel="next"'; ?>>
+        <?php if ($dir === 'prev'): ?><span class="story-next__arrow" aria-hidden="true">←</span><?php endif; ?>
+        <span class="story-next__text">
+          <span class="story-kicker"><?php echo $escape($kicker); ?></span>
+          <span class="story-next__title"><?php echo $escape($title); ?></span>
+        </span>
+        <?php if ($dir === 'next'): ?><span class="story-next__arrow" aria-hidden="true">→</span><?php endif; ?>
+      </a>
+    </li>
+    <?php endforeach; ?>
+  </ul>
 </nav>
 <?php endif; ?>

@@ -403,14 +403,32 @@ $story-mobile: 600px;
   padding: 40px $story-gutter 56px;
 }
 
+// Previous and next: side by side, stacked on phones
+.story-next__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+  max-width: $story-wide - 2 * $story-gutter;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.story-next__item {
+  display: flex;
+}
+
+// Forward link sits on the right even when there is no back link
+.story-next__item--next:only-child {
+  grid-column: -2;
+}
+
 .story-next__link {
   display: flex;
-  flex-wrap: wrap;
+  flex: 1;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  max-width: $story-column;
-  margin: 0 auto;
   padding: 24px;
   border: 1px solid $color-divider;
   color: $color-heading !important;
@@ -429,7 +447,13 @@ $story-mobile: 600px;
 
 .story-next__text {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  min-width: 0;
+}
+
+.story-next__item--next .story-next__text {
+  text-align: right;
 }
 
 .story-next__title {
