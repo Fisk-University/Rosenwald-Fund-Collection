@@ -222,7 +222,7 @@
             margin: 0;
             font-size: 14px;
             font-weight: normal;
-            color: #999;
+            color: $color-breadcrumb;
           }
           
           .close-visual {
@@ -232,7 +232,7 @@
             transform: translateY(-50%);
             font-size: 10px;
             line-height: 1;
-            color: #999;
+            color: $color-breadcrumb;
             cursor: default;
           }
         }
@@ -565,7 +565,7 @@
   }
   
   .leaflet-popup-close-button {
-    color: #999;
+    color: $color-breadcrumb;
     font-size: 20px;
     width: 30px;
     height: 30px;

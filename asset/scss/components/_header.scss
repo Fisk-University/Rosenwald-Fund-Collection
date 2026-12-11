@@ -209,6 +209,7 @@
   // Ensure page content doesn't overlap navigation dropdowns
   .page-content,
   main,
+  .page-main, // was a second <main> before RWCF-771
   .main-content {
     position: relative;
     z-index: 1;

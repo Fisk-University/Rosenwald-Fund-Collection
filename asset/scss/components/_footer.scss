@@ -95,13 +95,16 @@
       flex-direction: column;
       gap: $space-sm;
 
-      h4 {
+      // An h2 since RWCF-771 (was h4, which skipped heading levels). Same look as before:
+      // the last two lines undo the site-wide h2 size and spacing.
+      .footer-heading {
         font-family: $font-sans;
         font-size: $font-size-body-sm;
         font-weight: $weight-semibold;
         color: $color-primary;
         text-transform: uppercase;
-        margin-bottom: $space-xs;
+        margin: 1.33em 0 $space-xs;
+        line-height: inherit;
     }
 
       a {

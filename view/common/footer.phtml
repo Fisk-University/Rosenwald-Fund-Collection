@@ -74,7 +74,7 @@ foreach ($defaultColumns as $i => $defaultColumn) {
     <div class="footer-columns">
       <?php foreach ($footerColumns as $columnIndex => $column): ?>
       <div class="footer-column">
-        <h4><?= $escape($column['heading']); ?></h4>
+        <h2 class="footer-heading"><?= $escape($column['heading']); ?></h2>
         <?php foreach ($column['links'] as $link): ?>
         <a href="<?= $escape($link['href']); ?>"<?= $link['external'] ? ' target="_blank" rel="noopener"' : ''; ?>><?= $escape($link['label']); ?></a>
         <?php endforeach; ?>

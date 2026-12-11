@@ -839,6 +839,7 @@ input[type=text]:focus, select:focus {
 }
 .site-header .page-content,
 .site-header main,
+.site-header .page-main,
 .site-header .main-content {
   position: relative;
   z-index: 1;
@@ -890,12 +891,12 @@ input[type=text]:focus, select:focus {
   width: 100%;
 }
 .site-header .site-search .search-form .search-field input[type=text]::-moz-placeholder, .site-header .site-search .search-form .search-field input[type=search]::-moz-placeholder {
-  color: #706E61;
+  color: #5C5A4E;
   font-size: 16px;
 }
 .site-header .site-search .search-form .search-field input[type=text]::placeholder,
 .site-header .site-search .search-form .search-field input[type=search]::placeholder {
-  color: #706E61;
+  color: #5C5A4E;
   font-size: 16px;
 }
 .site-header .mobile-nav-toggle {
@@ -1223,13 +1224,14 @@ input[type=text]:focus, select:focus {
   flex-direction: column;
   gap: 8px;
 }
-.footer .footer-columns .footer-column h4 {
+.footer .footer-columns .footer-column .footer-heading {
   font-family: "Montserrat", sans-serif;
   font-size: 16px;
   font-weight: 600;
   color: #653C2C;
   text-transform: uppercase;
-  margin-bottom: 4px;
+  margin: 1.33em 0 4px;
+  line-height: inherit;
 }
 .footer .footer-columns .footer-column a {
   font-family: "Montserrat", sans-serif;
@@ -1745,37 +1747,45 @@ input[type=text]:focus, select:focus {
     padding-right: 60px !important;
   }
 }
-.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4 {
+.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4,
+.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading {
   font-family: "Montserrat", sans-serif;
   font-size: 0;
+  line-height: inherit;
+  margin-top: 0;
   text-transform: uppercase;
   color: #442F2A;
   font-weight: 600;
   margin-bottom: 10px;
 }
 @media (min-width: 768px) {
-  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4 {
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4,
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading {
     margin-bottom: 15px;
   }
 }
-.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after {
+.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after,
+.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading:after {
   content: "Search by Location";
   font-size: 12px;
   letter-spacing: 0.5px;
 }
 @media (min-width: 576px) {
-  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after {
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after,
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading:after {
     font-size: 13px;
   }
 }
 @media (min-width: 768px) {
-  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after {
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after,
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading:after {
     font-size: 14px;
     letter-spacing: 0.75px;
   }
 }
 @media (min-width: 992px) {
-  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after {
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after,
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading:after {
     font-size: 20px;
   }
 }
@@ -2936,7 +2946,7 @@ input[type=text]:focus, select:focus {
   margin: 0;
   font-size: 14px;
   font-weight: normal;
-  color: #999;
+  color: #5C5A4E;
 }
 .homepage .block-mappingMapQuery .map-tooltip-wrapper .map-tooltip-content .tooltip-header .close-visual {
   position: absolute;
@@ -2945,7 +2955,7 @@ input[type=text]:focus, select:focus {
   transform: translateY(-50%);
   font-size: 10px;
   line-height: 1;
-  color: #999;
+  color: #5C5A4E;
   cursor: default;
 }
 .homepage .block-mappingMapQuery .map-tooltip-wrapper .map-tooltip-content .tooltip-body {
@@ -3203,7 +3213,7 @@ input[type=text]:focus, select:focus {
   display: none;
 }
 .homepage .leaflet-popup .leaflet-popup-close-button {
-  color: #999;
+  color: #5C5A4E;
   font-size: 20px;
   width: 30px;
   height: 30px;
@@ -4780,7 +4790,7 @@ section article > header > div p {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #706E61;
+  color: #5C5A4E;
   margin: 0 0 6px;
 }
 .search-results-container .search-results-title {
@@ -4856,11 +4866,11 @@ section article > header > div p {
   border-radius: 0;
 }
 .search-results-container .keyword-search-container .keyword-search-form .search-input-wrapper .search-text-input::-moz-placeholder {
-  color: #706E61;
+  color: #5C5A4E;
   opacity: 1;
 }
 .search-results-container .keyword-search-container .keyword-search-form .search-input-wrapper .search-text-input::placeholder {
-  color: #706E61;
+  color: #5C5A4E;
   opacity: 1;
 }
 .search-results-container .keyword-search-container .keyword-search-form .search-input-wrapper .search-text-input:focus {
@@ -5964,7 +5974,7 @@ section article > header > div p {
 
 .result-item-set-count {
   font-size: 0.9rem;
-  color: #999;
+  color: #5C5A4E;
   margin-top: 0.75rem;
   font-style: italic;
 }
@@ -6076,7 +6086,7 @@ body.items.search #content > .container .field-meta .label {
 body.items.search #content > .container .field-description {
   font-family: "Montserrat", sans-serif;
   font-size: 14px;
-  color: #706E61;
+  color: #5C5A4E;
   margin: 0 0 8px;
 }
 body.items.search #content > .container .inputs {
@@ -6218,7 +6228,7 @@ body.items.search #content > .container #page-actions button[type=submit]:focus-
 .item-header .breadcrumb {
   font-family: "Montserrat", sans-serif;
   font-size: 14px;
-  color: #706E61;
+  color: #5C5A4E;
 }
 .item-header .breadcrumb .breadcrumb-link {
   color: #56352D;
@@ -6230,7 +6240,7 @@ body.items.search #content > .container #page-actions button[type=submit]:focus-
 }
 .item-header .breadcrumb .breadcrumb-separator {
   margin: 0 4px;
-  color: #706E61;
+  color: #5C5A4E;
 }
 .item-header .breadcrumb .breadcrumb-current {
   color: #93340E;
@@ -6410,7 +6420,7 @@ body.items.search #content > .container #page-actions button[type=submit]:focus-
   font-family: "Montserrat", sans-serif;
   font-size: 14px;
   font-weight: normal;
-  color: #999;
+  color: #5C5A4E;
 }
 .item.resource.show #mapping-section .map-tooltip-wrapper .map-tooltip-content .tooltip-body {
   padding: 10px 28px 28px 28px;
@@ -6551,7 +6561,7 @@ body.items.search #content > .container #page-actions button[type=submit]:focus-
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 .item.resource.show .leaflet-popup .leaflet-popup-close-button {
-  color: #999;
+  color: #5C5A4E;
   font-size: 18px;
   width: 24px;
   height: 24px;
@@ -7149,19 +7159,6 @@ body.item.resource.show select:focus-visible {
   outline: 2px solid #B65934;
   outline-offset: 2px;
 }
-body.item.resource.show .skip-link {
-  position: absolute;
-  top: -40px;
-  left: 0;
-  background: #B65934;
-  color: white;
-  padding: 8px;
-  text-decoration: none;
-  z-index: 100;
-}
-body.item.resource.show .skip-link:focus {
-  top: 0;
-}
 
 @media print {
   body.item.resource.show {
@@ -7390,17 +7387,22 @@ body.item.resource.show .skip-link:focus {
   max-width: 100%;
 }
 
-.date-range-filter h3 {
+.date-range-filter h3:not(.filter-heading),
+.date-range-filter .filters-heading {
   font-family: "Sorts Mill Goudy", serif;
   font-size: 32px;
   font-weight: 400;
+  line-height: inherit;
   color: #5F330F;
+  margin: 1em 0;
 }
 
-.date-range-filter h4 {
+.date-range-filter h4,
+.date-range-filter .filter-heading {
   font-family: "Montserrat", sans-serif;
   font-size: 16px;
   font-weight: 500;
+  line-height: inherit;
   color: #56352D;
   text-transform: uppercase;
   margin: 0 0 1px 0;
@@ -7487,7 +7489,8 @@ body.item.resource.show .skip-link:focus {
 }
 
 @media screen and (min-width: 576px) {
-  .date-range-filter h4 {
+  .date-range-filter h4,
+  .date-range-filter .filter-heading {
     font-size: 20px;
   }
   .date-range-values {
@@ -7511,7 +7514,8 @@ body.item.resource.show .skip-link:focus {
     margin-left: 222px;
     margin-right: 0;
   }
-  .date-range-filter h4 {
+  .date-range-filter h4,
+  .date-range-filter .filter-heading {
     font-size: 20px;
   }
 }
@@ -7631,7 +7635,8 @@ body.item.resource.show .skip-link:focus {
     margin-top: 32px;
   }
   /* The button already says "Filters" on phones */
-  .search-filters-toggle:not([hidden]) + .search-filters-sidebar .date-range-filter h3 {
+  .search-filters-toggle:not([hidden]) + .search-filters-sidebar .date-range-filter h3:not(.filter-heading),
+  .search-filters-toggle:not([hidden]) + .search-filters-sidebar .date-range-filter .filters-heading {
     display: none;
   }
 }
@@ -7645,9 +7650,11 @@ body.item.resource.show .skip-link:focus {
     transition: none;
   }
 }
-.file-type-filter h4 {
+.file-type-filter h4,
+.file-type-filter .filter-heading {
   font-family: "Montserrat", sans-serif;
   font-size: 18px;
+  line-height: inherit;
   font-weight: 600;
   color: #56352D;
   text-transform: uppercase;
@@ -7660,7 +7667,12 @@ body.item.resource.show .skip-link:focus {
     margin-bottom: 70px;
   }
 }
-.collection-filter h4 {
+.collection-filter h4,
+.collection-filter .filter-heading {
+  font-size: 1em;
+  font-weight: bold;
+  line-height: inherit;
+  margin-top: 1.33em;
   margin-bottom: 10px;
 }
 
@@ -8190,4 +8202,33 @@ body.item.resource.show .skip-link:focus {
   .story-quote p:first-child {
     font-size: 24px;
   }
+}
+:focus-visible {
+  outline: 2px solid #653C2C !important;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 10000;
+  padding: 8px 16px;
+  background: #653C2C;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 8px;
+  color: #fff;
+  outline-color: #fff !important;
+  outline-offset: -4px;
+}
+
+#content:focus,
+#content:focus-visible {
+  outline: none !important;
 }

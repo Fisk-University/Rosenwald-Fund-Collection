@@ -12,17 +12,25 @@
     max-width: 100%;
 }   
 
-.date-range-filter h3 {
+// SearchFilterPlus headings were h3 "Filters" and h4 "Date Range"; since RWCF-771 they are
+// h2.filters-heading and h3.filter-heading. Both forms are styled the same, so the theme and
+// the module can be deployed in either order.
+.date-range-filter h3:not(.filter-heading),
+.date-range-filter .filters-heading {
     font-family: $font-serif;
     font-size: 32px;
     font-weight: $weight-regular;
+    line-height: inherit;
     color: #5F330F;
+    margin: 1em 0;
 }
 
-.date-range-filter h4 {
+.date-range-filter h4,
+.date-range-filter .filter-heading {
     font-family: $font-sans;
     font-size: 16px;
     font-weight: $weight-medium;
+    line-height: inherit;
     color: $color-body;
     text-transform: uppercase;
     margin: 0 0 1px 0;
@@ -109,7 +117,8 @@
 
 @media screen and (min-width: $breakpoint-sm) {
     
-    .date-range-filter h4 {
+    .date-range-filter h4,
+    .date-range-filter .filter-heading {
         font-size: 20px;
     }
     
@@ -140,7 +149,8 @@
         margin-right: 0;
     }
     
-    .date-range-filter h4 {
+    .date-range-filter h4,
+    .date-range-filter .filter-heading {
         font-size: 20px;
     }
 }
@@ -274,7 +284,8 @@
     }
 
     /* The button already says "Filters" on phones */
-    .search-filters-toggle:not([hidden]) + .search-filters-sidebar .date-range-filter h3 {
+    .search-filters-toggle:not([hidden]) + .search-filters-sidebar .date-range-filter h3:not(.filter-heading),
+    .search-filters-toggle:not([hidden]) + .search-filters-sidebar .date-range-filter .filters-heading {
         display: none;
     }
 }

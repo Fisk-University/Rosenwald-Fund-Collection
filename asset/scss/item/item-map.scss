@@ -120,7 +120,7 @@
             font-family: $font-sans;
             font-size: 14px;
             font-weight: normal;
-            color: #999;
+            color: $color-breadcrumb;
           }
         }
         
@@ -302,7 +302,7 @@
     }
     
     .leaflet-popup-close-button {
-        color: #999;
+        color: $color-breadcrumb;
         font-size: 18px;
         width: 24px;
         height: 24px;
