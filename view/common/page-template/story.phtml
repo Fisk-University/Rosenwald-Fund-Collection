@@ -26,6 +26,15 @@ $total = count($stories['stories']);
 $next = ($position !== null && $position + 1 < $total) ? $stories['stories'][$position + 1] : null;
 $leadIn = rwcfStoryMeta($page, 'summary');
 $byline = rwcfStoryMeta($page, 'credits');
+
+// Link preview: the story's lead-in and lead image instead of the site-wide ones.
+$this->layout()->setVariable('previewDescription', $leadIn);
+$previewMedia = rwcfStoryLeadMedia($page);
+if ($previewMedia && $previewMedia->hasThumbnails()) {
+    $previewUrl = $previewMedia->thumbnailUrl('large');
+    $this->layout()->setVariable('previewImageUrl', preg_match('#^https?://#', $previewUrl) ? $previewUrl : $this->serverUrl($previewUrl));
+    $this->layout()->setVariable('previewImageAlt', $previewMedia->altText() ?: $previewMedia->item()->displayTitle());
+}
 ?>
 <div class="story">
   <header class="story-header">
