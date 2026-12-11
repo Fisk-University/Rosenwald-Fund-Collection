@@ -124,7 +124,8 @@ $totalResults = isset($totalResults) ? $totalResults : 0;
         
         <!-- Bottom Pagination -->
         <div class="pagination-wrapper pagination-bottom">
-            <?php echo $this->pagination(); ?>
+            <?php // A different name from the top one, so screen readers can tell the two apart (RWCF-771). ?>
+            <?php echo preg_replace('/aria-label="[^"]*"/', 'aria-label="' . $this->escapeHtmlAttr($translate('Pagination, bottom of results')) . '"', $this->pagination(), 1); ?>
         </div>
         
     </div>
