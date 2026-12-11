@@ -2,6 +2,13 @@
 // footer.phtml for Rosenwald Fund theme
 // Logos and the description come from the theme settings (Sites > Theme).
 $escape = $this->plugin('escapeHtml');
+// Newsletter signup (RWCF-747): opens the Microsoft Form set in the theme's "Newsletter signup link".
+// Hidden when that setting is empty.
+$signupUrl = trim((string) $this->themeSetting('newsletter_url'));
+if (!preg_match('#^https://#i', $signupUrl)) {
+    $signupUrl = '';
+}
+$signupText = trim((string) $this->themeSetting('newsletter_footer_text')) ?: 'Subscribe';
 ?>
 
 <footer class="footer">
@@ -39,6 +46,9 @@ $escape = $this->plugin('escapeHtml');
         <a href="<?= $site->url() . '/page/about'; ?>">About</a>
         <a href="https://www.fisk.edu/academics/library/special-collection-and-archives/" target="_blank">Contact</a>
         <a href="<?= $site->url() . '/page/privacy'; ?>">Privacy</a>
+        <?php if ($signupUrl !== ''): ?>
+        <a class="footer-signup" href="<?= $escape($signupUrl); ?>" target="_blank" rel="noopener" aria-label="<?= $escape($signupText . ' ' . $this->translate('to the newsletter (opens a form in a new tab)')); ?>"><?= $escape($signupText); ?></a>
+        <?php endif; ?>
       </div>
 
       <div class="footer-column">
