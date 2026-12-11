@@ -8,7 +8,7 @@ $signupUrl = trim((string) $this->themeSetting('newsletter_url'));
 if (!preg_match('#^https://#i', $signupUrl)) {
     $signupUrl = '';
 }
-$signupText = trim((string) $this->themeSetting('newsletter_footer_text')) ?: 'Get new stories from the collection';
+$signupText = trim((string) $this->themeSetting('newsletter_footer_text')) ?: 'Newsletter';
 ?>
 
 <footer class="footer">
