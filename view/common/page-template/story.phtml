@@ -1,0 +1,95 @@
+<?php
+/**
+ * Page template "Story" (RWCF-754): one of the stories listed under the Stories page.
+ *
+ * Header (breadcrumb, "Story N of 6", title, lead-in, byline) comes from the page title,
+ * its place in the menu and its "Page metadata" block. The page's other blocks follow in
+ * order, then the signup band and the link to the next story.
+ */
+require_once __DIR__ . '/../story/story-data.php';
+
+$escape = $this->plugin('escapeHtml');
+$this->headLink()->appendStylesheet($this->assetUrl('css/style.css'));
+$this->pageTitle($page->title(), 0);
+$this->headLink(['rel' => 'canonical', 'href' => $page->siteUrl(null, true)]);
+$this->htmlElement('body')->appendAttribute('class', 'page story-page-body');
+
+$stories = rwcfStoriesIndex($this, $site);
+$position = null;
+foreach ($stories['stories'] as $i => $story) {
+    if ($story->id() === $page->id()) {
+        $position = $i;
+        break;
+    }
+}
+$total = count($stories['stories']);
+$next = ($position !== null && $position + 1 < $total) ? $stories['stories'][$position + 1] : null;
+$leadIn = rwcfStoryMeta($page, 'summary');
+$byline = rwcfStoryMeta($page, 'credits');
+?>
+<div class="story">
+  <header class="story-header">
+    <?php if ($stories['index']): ?>
+    <nav class="story-breadcrumb" aria-label="<?php echo $escape($this->translate('Breadcrumb')); ?>">
+      <a href="<?php echo $escape($stories['index']->siteUrl()); ?>"><?php echo $escape($stories['index']->title()); ?></a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page"><?php echo $escape($page->title()); ?></span>
+    </nav>
+    <?php endif; ?>
+    <?php if ($position !== null): ?>
+    <p class="story-kicker"><?php echo $escape(sprintf($this->translate('Story %1$d of %2$d'), $position + 1, $total)); ?></p>
+    <?php endif; ?>
+    <h1 class="story-title"><?php echo $escape($page->title()); ?></h1>
+    <?php if ($leadIn !== ''): ?>
+    <p class="story-lead-in"><?php echo $escape($leadIn); ?></p>
+    <?php endif; ?>
+    <?php if ($byline !== ''): ?>
+    <p class="story-byline"><?php echo $escape($byline); ?></p>
+    <?php endif; ?>
+  </header>
+
+  <?php // Lets modules add to the page (e.g. Sharing's link preview tags), as core templates do. ?>
+  <?php $this->trigger('view.show.before'); ?>
+  <div class="story-body">
+    <?php
+    $hasLead = false;
+    foreach ($page->blocks() as $block) {
+        if ($block->layout() === 'media' && $block->layoutDataValue('template_name') === 'story-lead-image' && $block->attachments()) {
+            $hasLead = true;
+        }
+    }
+    ?>
+    <?php if (!$hasLead): ?>
+    <figure class="story-lead"><span class="story-placeholder"><?php echo $escape($this->translate('Lead image')); ?></span></figure>
+    <?php endif; ?>
+    <?php foreach ($page->blocks() as $block): ?>
+      <?php if ($block->layout() === 'pageMetadata') continue; ?>
+      <?php echo $this->blockLayout()->render($block); ?>
+    <?php endforeach; ?>
+  </div>
+  <?php $this->trigger('view.show.after'); ?>
+</div>
+
+<?php echo $this->partial('common/story/signup'); ?>
+
+<?php if ($next): ?>
+<nav class="story-next" aria-label="<?php echo $escape($this->translate('Next story')); ?>">
+  <a class="story-next__link" href="<?php echo $escape($next->siteUrl()); ?>">
+    <span class="story-next__text">
+      <span class="story-kicker"><?php echo $escape(sprintf($this->translate('Next · Story %1$d of %2$d'), $position + 2, $total)); ?></span>
+      <span class="story-next__title"><?php echo $escape($next->title()); ?></span>
+    </span>
+    <span class="story-next__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+<?php elseif ($stories['index']): ?>
+<nav class="story-next" aria-label="<?php echo $escape($this->translate('All stories')); ?>">
+  <a class="story-next__link" href="<?php echo $escape($stories['index']->siteUrl()); ?>">
+    <span class="story-next__text">
+      <span class="story-kicker"><?php echo $escape($this->translate('All stories')); ?></span>
+      <span class="story-next__title"><?php echo $escape($stories['index']->title()); ?></span>
+    </span>
+    <span class="story-next__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+<?php endif; ?>

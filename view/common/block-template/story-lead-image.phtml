@@ -1,0 +1,26 @@
+<?php
+/**
+ * Media block template "Story: lead image" (RWCF-754): the wide image under a story's header.
+ * Uses the first attached item. The attachment's caption is shown, followed by a link to
+ * the record. The same image is used for the story's card on the Stories list.
+ */
+$escape = $this->plugin('escapeHtml');
+$attachment = reset($attachments);
+if (!$attachment) {
+    return;
+}
+$item = $attachment->item();
+$media = $attachment->media() ?: $item->primaryMedia();
+$caption = trim((string) $attachment->caption());
+?>
+<figure class="story-lead">
+  <?php if ($media && $media->hasThumbnails()): ?>
+  <img src="<?php echo $escape($media->thumbnailUrl('large')); ?>" alt="<?php echo $escape($media->altText() ?: $item->displayTitle()); ?>">
+  <?php else: ?>
+  <span class="story-placeholder"><?php echo $escape($this->translate('Lead image')); ?></span>
+  <?php endif; ?>
+  <figcaption>
+    <?php echo $caption; ?>
+    <a href="<?php echo $escape($item->url()); ?>"><?php echo $escape(sprintf($this->translate('Record %s'), $item->id())); ?></a>
+  </figcaption>
+</figure>

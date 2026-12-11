@@ -1,0 +1,63 @@
+<?php
+/**
+ * Page template "Stories list" (RWCF-761): the page that lists the stories.
+ *
+ * The page's own blocks are the introduction. The cards are built from the pages listed
+ * under this page in the site menu, in menu order: each card shows the story's lead image,
+ * its number, title and lead-in (the Summary in its "Page metadata" block).
+ */
+require_once __DIR__ . '/../story/story-data.php';
+
+$escape = $this->plugin('escapeHtml');
+$this->headLink()->appendStylesheet($this->assetUrl('css/style.css'));
+$this->pageTitle($page->title(), 0);
+$this->headLink(['rel' => 'canonical', 'href' => $page->siteUrl(null, true)]);
+$this->htmlElement('body')->appendAttribute('class', 'page stories-page-body');
+
+$stories = rwcfStoriesIndex($this, $site);
+// Only list stories when this page is the one in the menu with them under it.
+$list = ($stories['index'] && $stories['index']->id() === $page->id()) ? $stories['stories'] : [];
+$total = count($list);
+?>
+<div class="stories">
+  <header class="stories-header">
+    <h1 class="stories-title"><?php echo $escape($page->title()); ?></h1>
+    <?php $this->trigger('view.show.before'); ?>
+    <div class="stories-intro">
+      <?php foreach ($page->blocks() as $block): ?>
+        <?php if ($block->layout() === 'pageMetadata') continue; ?>
+        <?php echo $this->blockLayout()->render($block); ?>
+      <?php endforeach; ?>
+    </div>
+  </header>
+
+  <?php if ($total): ?>
+  <ul class="stories-grid" role="list">
+    <?php foreach ($list as $i => $story): ?>
+    <?php
+    $media = rwcfStoryLeadMedia($story);
+    $leadIn = rwcfStoryMeta($story, 'summary');
+    ?>
+    <li class="story-card">
+      <article>
+        <div class="story-card__image">
+          <?php if ($media && $media->hasThumbnails()): ?>
+          <img src="<?php echo $escape($media->thumbnailUrl('large')); ?>" alt="" loading="lazy">
+          <?php else: ?>
+          <span class="story-placeholder"><?php echo $escape($this->translate('Lead image')); ?></span>
+          <?php endif; ?>
+        </div>
+        <p class="story-kicker"><?php echo $escape(sprintf($this->translate('Story %1$d of %2$d'), $i + 1, $total)); ?></p>
+        <h2 class="story-card__title"><a href="<?php echo $escape($story->siteUrl()); ?>"><?php echo $escape($story->title()); ?></a></h2>
+        <?php if ($leadIn !== ''): ?>
+        <p class="story-card__lead-in"><?php echo $escape($leadIn); ?></p>
+        <?php endif; ?>
+      </article>
+    </li>
+    <?php endforeach; ?>
+  </ul>
+  <?php endif; ?>
+  <?php $this->trigger('view.show.after'); ?>
+</div>
+
+<?php echo $this->partial('common/story/signup', ['wide' => true]); ?>

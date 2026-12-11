@@ -1,0 +1,33 @@
+<?php
+/**
+ * Media block template "Story: record card" (RWCF-754): a "From the records" card for
+ * each attached item, with its image, title, fund, record number, identifier and a link.
+ * The attachment's caption, if any, replaces the image's label.
+ */
+$escape = $this->plugin('escapeHtml');
+foreach ($attachments as $attachment):
+    $item = $attachment->item();
+    $media = $attachment->media() ?: $item->primaryMedia();
+    $itemSets = $item->itemSets();
+    $fund = $itemSets ? reset($itemSets)->displayTitle() : '';
+    $identifier = (string) $item->value('dcterms:identifier');
+?>
+<aside class="story-record" aria-label="<?php echo $escape($this->translate('Record')); ?>">
+  <div class="story-record__image">
+    <?php if ($media && $media->hasThumbnails()): ?>
+    <img src="<?php echo $escape($media->thumbnailUrl('medium')); ?>" alt="<?php echo $escape($media->altText() ?: strip_tags((string) $attachment->caption()) ?: $item->displayTitle()); ?>">
+    <?php else: ?>
+    <span class="story-placeholder"><?php echo strip_tags((string) $attachment->caption()) ? $escape(strip_tags((string) $attachment->caption())) : $escape($this->translate('Record image')); ?></span>
+    <?php endif; ?>
+  </div>
+  <div class="story-record__text">
+    <p class="story-kicker"><?php echo $escape($this->translate('From the records')); ?></p>
+    <p class="story-record__title"><?php echo $escape($item->displayTitle()); ?></p>
+    <p class="story-record__meta">
+      <?php echo $escape(trim($fund . ($fund ? ' · ' : '') . sprintf($this->translate('Record %s'), $item->id()))); ?>
+      <?php if ($identifier !== ''): ?><br><?php echo $escape(sprintf($this->translate('Identifier %s'), $identifier)); ?><?php endif; ?>
+    </p>
+    <a class="story-button" href="<?php echo $escape($item->url()); ?>"><?php echo $escape($this->translate('View the record')); ?></a>
+  </div>
+</aside>
+<?php endforeach; ?>
