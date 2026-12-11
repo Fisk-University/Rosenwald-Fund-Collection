@@ -16,8 +16,11 @@ if ($titleSuffix !== $siteTitle) {
     $this->headTitle()->append($titleSuffix);
 }
 
-// Default meta description: the site's Summary (Admin > Sites > Info).
+// Default meta description: the site's Summary (Admin > Sites > Info). A page template
+// may give its own (a story's lead-in), which is then used here and in link previews.
 $siteSummary = trim((string) $site->summary());
+$pageDescription = trim((string) $this->layout()->getVariable('previewDescription'));
+$siteSummary = $pageDescription !== '' ? $pageDescription : $siteSummary;
 if ($siteSummary !== '') {
     $this->headMeta()->appendName('description', $siteSummary);
 }
@@ -49,17 +52,22 @@ foreach ($metaContainer->getArrayCopy() as $index => $metaItem) {
         if ($metaItem->property === 'og:title') {
             $metaItem->content = $ogTitle;
         }
+        if ($metaItem->property === 'og:description' && $pageDescription !== '') {
+            $metaItem->content = $pageDescription;
+        }
     }
 }
-// An item template may name a sharper preview image (its original scan).
+// An item template may name a sharper preview image (its original scan), and a story
+// page names its lead image. Other site pages use the default share image.
 $previewImageUrl = (string) $this->layout()->getVariable('previewImageUrl');
-if ($previewImageUrl !== '' && isset($ogIndex['og:image'])) {
-    $metaContainer->offsetGet($ogIndex['og:image'])->content = $previewImageUrl;
-}
+$previewImageAlt = trim((string) $this->layout()->getVariable('previewImageAlt'));
 $isSitePage = $this->params()->fromRoute('controller') === 'Omeka\Controller\Site\Page';
-if ($isSitePage && isset($ogIndex['og:image'])) {
+if ($isSitePage && $previewImageUrl === '' && isset($ogIndex['og:image'])) {
     $metaContainer->offsetUnset($ogIndex['og:image']);
     unset($ogIndex['og:image']);
+}
+if ($previewImageUrl !== '' && isset($ogIndex['og:image'])) {
+    $metaContainer->offsetGet($ogIndex['og:image'])->content = $previewImageUrl;
 }
 $shareImage = (string) $this->themeSettingAssetUrl('share_image');
 if ($shareImage !== '' && !preg_match('#^https?://#', $shareImage)) {
@@ -71,19 +79,19 @@ $ogDefaults = [
     'og:title' => $ogTitle,
     'og:url' => $this->serverUrl(true),
     'og:description' => $siteSummary,
-    'og:image' => $shareImage ?: $this->serverUrl($this->assetUrl('img/share-card.jpg')),
+    'og:image' => $previewImageUrl ?: ($shareImage ?: $this->serverUrl($this->assetUrl('img/share-card.jpg'))),
 ];
 foreach ($ogDefaults as $property => $content) {
     if (!isset($ogIndex[$property]) && $content !== '') {
         $headMeta->appendProperty($property, $content);
     }
 }
-if (!isset($ogIndex['og:image'])) {
-    if (!$shareImage) {
+if (!isset($ogIndex['og:image']) || ($previewImageUrl !== '' && $previewImageAlt !== '')) {
+    if (!$shareImage && $previewImageUrl === '') {
         $headMeta->appendProperty('og:image:width', '1200');
         $headMeta->appendProperty('og:image:height', '630');
     }
-    $headMeta->appendProperty('og:image:alt', $siteTitle);
+    $headMeta->appendProperty('og:image:alt', ($previewImageUrl !== '' && $previewImageAlt !== '') ? $previewImageAlt : $siteTitle);
 }
 $headMeta->appendName('twitter:card', 'summary_large_image');
 // X's own image tag, the same image as og:image.
