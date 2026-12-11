@@ -1,0 +1,25 @@
+<?php
+/**
+ * Newsletter signup band on story pages and the Stories list (RWCF-747).
+ * A button that opens the signup form; there is no form on the page.
+ * Hidden when the theme's "Newsletter signup link" setting is empty.
+ */
+$escape = $this->plugin('escapeHtml');
+$url = trim((string) $this->themeSetting('newsletter_url'));
+if ($url === '' || !preg_match('#^https://#i', $url)) {
+    return;
+}
+$text = trim((string) $this->themeSetting('newsletter_text'));
+$headingId = 'story-signup-heading';
+?>
+<section class="story-signup" aria-labelledby="<?php echo $headingId; ?>">
+  <div class="story-signup__inner<?php echo !empty($wide) ? ' story-signup__inner--wide' : ''; ?>">
+    <div class="story-signup__text">
+      <h2 id="<?php echo $headingId; ?>" class="story-signup__heading"><?php echo $escape($this->translate('New stories from the collection')); ?></h2>
+      <?php if ($text !== ''): ?>
+      <p><?php echo $escape($text); ?></p>
+      <?php endif; ?>
+    </div>
+    <a class="story-button" href="<?php echo $escape($url); ?>"><?php echo $escape($this->translate('Sign up')); ?></a>
+  </div>
+</section>

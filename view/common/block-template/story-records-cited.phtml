@@ -1,0 +1,12 @@
+<?php
+/**
+ * HTML block template "Story: records cited" (RWCF-754): the list of records the story is
+ * written from, under a "Records cited" heading. Write a numbered list in the block.
+ */
+$escape = $this->plugin('escapeHtml');
+$headingId = 'records-cited-' . $block->id();
+?>
+<section class="story-cited" aria-labelledby="<?php echo $headingId; ?>">
+  <h2 id="<?php echo $headingId; ?>"><?php echo $escape($this->translate('Records cited')); ?></h2>
+  <?php echo $block->dataValue('html', ''); ?>
+</section>
