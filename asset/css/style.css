@@ -735,6 +735,9 @@ input[type=text]:focus, select:focus {
   position: relative;
   z-index: 300;
 }
+.site-header .main-nav .nav-item > .nav-link {
+  white-space: nowrap;
+}
 .site-header .main-nav .nav-item a {
   font-family: "Montserrat", sans-serif;
   font-size: 18px;
@@ -952,39 +955,7 @@ input[type=text]:focus, select:focus {
     gap: 16px;
   }
 }
-@media (min-width: 768px) and (max-width: 991px) {
-  .site-header {
-    height: auto;
-  }
-  .site-header .header-inner {
-    flex-wrap: wrap;
-    padding: 8px 16px 12px 16px;
-  }
-  .site-header .site-logo {
-    min-height: 60px;
-  }
-  .site-header .site-logo img {
-    max-width: 200px;
-    max-height: 60px;
-  }
-  .site-header .site-search {
-    max-width: 200px;
-    margin-top: 12px;
-  }
-  .site-header .mobile-nav-toggle {
-    display: none;
-  }
-  .site-header .main-nav {
-    display: flex;
-    width: 100%;
-    margin-top: 16px;
-  }
-  .site-header .main-nav .nav-links {
-    gap: 8px;
-    font-size: 0.9rem;
-  }
-}
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .site-header {
     height: auto;
     background-color: #FFFFFF;

@@ -3,7 +3,8 @@ $site = $site ?? null;
 $siteTitle = $site ? $site->title() : 'Site';
 $escape = $this->plugin('escapeHtml');
 $navPages = $site->publicNav()->getPages();
-$topLevelLabels = ['Home', 'All Funds', 'Stories', 'About', 'Contact'];
+// Every top-level item in the site's Navigation (admin) shows here, in that order.
+// To leave something out of the header, take it out of the Navigation.
 ?>
 
 <header class="site-header">
@@ -29,7 +30,6 @@ $topLevelLabels = ['Home', 'All Funds', 'Stories', 'About', 'Contact'];
       <ul class="nav-links">
         <?php foreach ($navPages as $page):
           $label = $escape($page->getLabel());
-          if (!in_array($label, $topLevelLabels)) continue;
 
           $hasSubmenu = $page->hasPages();
           $isActive = $page->isActive();

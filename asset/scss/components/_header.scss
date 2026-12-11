@@ -75,6 +75,11 @@
       position: relative;
       z-index: 300;
 
+      // Top-level labels stay on one line ("All Funds", not "All" over "Funds")
+      > .nav-link {
+        white-space: nowrap;
+      }
+
       a {
         font-family: $font-sans;
         font-size: $font-size-body;
@@ -342,49 +347,9 @@
   }
 }
 
-// MD - Tablets (768px to 991px)
-@media (min-width: $breakpoint-md) and (max-width: #{$breakpoint-lg - 1px}) {
-  .site-header {
-    height: auto;
-    
-    .header-inner {
-      flex-wrap: wrap;
-      padding: 8px 16px 12px 16px;;
-    }
-
-    .site-logo {
-      min-height: $logo-max-height-tablet;
-
-      img {
-        max-width: $logo-max-width-tablet;
-        max-height: $logo-max-height-tablet;
-      }
-    }
-
-    .site-search {
-      max-width: 200px;
-      margin-top: 12px;
-    }
-
-    .mobile-nav-toggle {
-      display: none; // Still show desktop nav at this size
-    }
-
-    .main-nav {
-      display: flex;
-      width: 100%;
-      margin-top: 16px;
-      
-      .nav-links {
-        gap: $space-sm;
-        font-size: 0.9rem;
-      }
-    }
-  }
-}
-
-// Mobile styles (applies to both SM and XS breakpoints)
-@media (max-width: #{$breakpoint-md - 1px}) {
+// Phones and tablets (below 992px): the menu opens from the ☰ button, so any number of
+// top-level items fits. Keep mobile-navigation.js isMobile() in step with this width.
+@media (max-width: #{$breakpoint-lg - 1px}) {
   .site-header {
     height: auto;
     background-color: $color-white;

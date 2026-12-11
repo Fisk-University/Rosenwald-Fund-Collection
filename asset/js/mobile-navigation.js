@@ -12,7 +12,7 @@
     const siteSearch = document.querySelector('.site-search');
     
     function isMobile() {
-      return window.innerWidth <= 768;
+      return window.innerWidth < 992; // matches the header styles' ☰ menu width
     }
     
     // Toggle mobile menu
