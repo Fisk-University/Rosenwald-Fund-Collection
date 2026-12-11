@@ -86,7 +86,7 @@ foreach ($ogDefaults as $property => $content) {
         $headMeta->appendProperty($property, $content);
     }
 }
-if (!isset($ogIndex['og:image'])) {
+if (!isset($ogIndex['og:image']) || ($previewImageUrl !== '' && $previewImageAlt !== '')) {
     if (!$shareImage && $previewImageUrl === '') {
         $headMeta->appendProperty('og:image:width', '1200');
         $headMeta->appendProperty('og:image:height', '630');
