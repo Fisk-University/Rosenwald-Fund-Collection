@@ -8,7 +8,11 @@ $signupUrl = trim((string) $this->themeSetting('newsletter_url'));
 if (!preg_match('#^https://#i', $signupUrl)) {
     $signupUrl = '';
 }
-$signupText = trim((string) $this->themeSetting('newsletter_footer_text')) ?: 'Subscribe';
+// Footer signup link words. Left empty: "Subscribe", and screen readers hear "Subscribe to the
+// newsletter". Filled in: screen readers read the editor's words, the same as everyone sees.
+$signupCustom = trim((string) $this->themeSetting('newsletter_footer_text'));
+$signupText = $signupCustom ?: $this->translate('Subscribe');
+$signupLabel = $signupCustom ? '' : $this->translate('Subscribe to the newsletter');
 
 // Footer link columns: theme settings "Footer column 1/2/3". First line is the heading, then one
 // link per line as "Label | address". An address starting with / is a page on this site
@@ -79,7 +83,7 @@ foreach ($defaultColumns as $i => $defaultColumn) {
         <a href="<?= $escape($link['href']); ?>"<?= $link['external'] ? ' target="_blank" rel="noopener"' : ''; ?>><?= $escape($link['label']); ?></a>
         <?php endforeach; ?>
         <?php if ($columnIndex === 0 && $signupUrl !== ''): ?>
-        <a class="footer-signup" href="<?= $escape($signupUrl); ?>" target="_blank" rel="noopener" aria-label="<?= $escape($signupText . ' ' . $this->translate('to the newsletter (opens a form in a new tab)')); ?>"><?= $escape($signupText); ?></a>
+        <a class="footer-signup" href="<?= $escape($signupUrl); ?>" target="_blank" rel="noopener" <?php if ($signupLabel): ?> aria-label="<?= $escape($signupLabel); ?>"<?php endif; ?>><?= $escape($signupText); ?></a>
         <?php endif; ?>
       </div>
       <?php endforeach; ?>
