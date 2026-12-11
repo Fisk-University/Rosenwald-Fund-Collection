@@ -433,9 +433,13 @@
       }
       
       .dual-property-search {
-        h4 {
+        // UnitedSearch's heading: h4 before RWCF-771, h2.property-search-heading after.
+        h4,
+        .property-search-heading {
           font-family: $font-sans;
           font-size: 0;
+          line-height: inherit;
+          margin-top: 0;
           text-transform: uppercase;
           color: $color-heading;
           font-weight: $weight-semibold;

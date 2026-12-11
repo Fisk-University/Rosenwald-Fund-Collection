@@ -1,6 +1,8 @@
-.file-type-filter h4 {
+.file-type-filter h4,
+.file-type-filter .filter-heading { // h4 before RWCF-771, h3.filter-heading after
     font-family: $font-sans;
     font-size: 18px;
+    line-height: inherit;
     font-weight: $weight-semibold;
     color: $color-body;
     text-transform: uppercase;

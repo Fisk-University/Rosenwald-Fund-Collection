@@ -4,7 +4,12 @@
     }
 }
 
-.collection-filter h4{
+.collection-filter h4,
+.collection-filter .filter-heading { // h4 before RWCF-771, h3.filter-heading after; same look
+        font-size: 1em;
+        font-weight: bold;
+        line-height: inherit;
+        margin-top: 1.33em;
         margin-bottom: 10px;
 }
 // Sub-collection labels on tablet and up (RWCF-887). Mobile is unchanged.

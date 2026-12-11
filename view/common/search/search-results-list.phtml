@@ -73,6 +73,8 @@ $totalResults = isset($totalResults) ? $totalResults : 0;
         </div>
         
         <!-- Results Items -->
+        <?php // For screen readers: puts the result titles (h3) under "Results", not under the filters' h2 (RWCF-771). ?>
+        <h2 class="sr-only"><?php echo $translate('Results'); ?></h2>
         <div class="result-items">
             <?php foreach ($items as $item): ?>
                 <?php

@@ -1747,37 +1747,45 @@ input[type=text]:focus, select:focus {
     padding-right: 60px !important;
   }
 }
-.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4 {
+.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4,
+.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading {
   font-family: "Montserrat", sans-serif;
   font-size: 0;
+  line-height: inherit;
+  margin-top: 0;
   text-transform: uppercase;
   color: #442F2A;
   font-weight: 600;
   margin-bottom: 10px;
 }
 @media (min-width: 768px) {
-  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4 {
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4,
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading {
     margin-bottom: 15px;
   }
 }
-.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after {
+.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after,
+.blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading:after {
   content: "Search by Location";
   font-size: 12px;
   letter-spacing: 0.5px;
 }
 @media (min-width: 576px) {
-  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after {
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after,
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading:after {
     font-size: 13px;
   }
 }
 @media (min-width: 768px) {
-  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after {
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after,
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading:after {
     font-size: 14px;
     letter-spacing: 0.75px;
   }
 }
 @media (min-width: 992px) {
-  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after {
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search h4:after,
+  .blocks .block-blockGroup.section-find-schools + .block + .block + .block + .block .dual-property-search .property-search-heading:after {
     font-size: 20px;
   }
 }
@@ -7379,17 +7387,22 @@ body.item.resource.show select:focus-visible {
   max-width: 100%;
 }
 
-.date-range-filter h3 {
+.date-range-filter h3:not(.filter-heading),
+.date-range-filter .filters-heading {
   font-family: "Sorts Mill Goudy", serif;
   font-size: 32px;
   font-weight: 400;
+  line-height: inherit;
   color: #5F330F;
+  margin: 1em 0;
 }
 
-.date-range-filter h4 {
+.date-range-filter h4,
+.date-range-filter .filter-heading {
   font-family: "Montserrat", sans-serif;
   font-size: 16px;
   font-weight: 500;
+  line-height: inherit;
   color: #56352D;
   text-transform: uppercase;
   margin: 0 0 1px 0;
@@ -7476,7 +7489,8 @@ body.item.resource.show select:focus-visible {
 }
 
 @media screen and (min-width: 576px) {
-  .date-range-filter h4 {
+  .date-range-filter h4,
+  .date-range-filter .filter-heading {
     font-size: 20px;
   }
   .date-range-values {
@@ -7500,7 +7514,8 @@ body.item.resource.show select:focus-visible {
     margin-left: 222px;
     margin-right: 0;
   }
-  .date-range-filter h4 {
+  .date-range-filter h4,
+  .date-range-filter .filter-heading {
     font-size: 20px;
   }
 }
@@ -7620,7 +7635,8 @@ body.item.resource.show select:focus-visible {
     margin-top: 32px;
   }
   /* The button already says "Filters" on phones */
-  .search-filters-toggle:not([hidden]) + .search-filters-sidebar .date-range-filter h3 {
+  .search-filters-toggle:not([hidden]) + .search-filters-sidebar .date-range-filter h3:not(.filter-heading),
+  .search-filters-toggle:not([hidden]) + .search-filters-sidebar .date-range-filter .filters-heading {
     display: none;
   }
 }
@@ -7634,9 +7650,11 @@ body.item.resource.show select:focus-visible {
     transition: none;
   }
 }
-.file-type-filter h4 {
+.file-type-filter h4,
+.file-type-filter .filter-heading {
   font-family: "Montserrat", sans-serif;
   font-size: 18px;
+  line-height: inherit;
   font-weight: 600;
   color: #56352D;
   text-transform: uppercase;
@@ -7649,7 +7667,12 @@ body.item.resource.show select:focus-visible {
     margin-bottom: 70px;
   }
 }
-.collection-filter h4 {
+.collection-filter h4,
+.collection-filter .filter-heading {
+  font-size: 1em;
+  font-weight: bold;
+  line-height: inherit;
+  margin-top: 1.33em;
   margin-bottom: 10px;
 }
 
