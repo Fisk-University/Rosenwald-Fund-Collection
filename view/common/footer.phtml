@@ -8,7 +8,7 @@ $signupUrl = trim((string) $this->themeSetting('newsletter_url'));
 if (!preg_match('#^https://#i', $signupUrl)) {
     $signupUrl = '';
 }
-$signupText = trim((string) $this->themeSetting('newsletter_footer_text')) ?: 'Newsletter';
+$signupText = trim((string) $this->themeSetting('newsletter_footer_text')) ?: 'Subscribe';
 ?>
 
 <footer class="footer">
@@ -47,7 +47,7 @@ $signupText = trim((string) $this->themeSetting('newsletter_footer_text')) ?: 'N
         <a href="https://www.fisk.edu/academics/library/special-collection-and-archives/" target="_blank">Contact</a>
         <a href="<?= $site->url() . '/page/privacy'; ?>">Privacy</a>
         <?php if ($signupUrl !== ''): ?>
-        <a class="footer-signup" href="<?= $escape($signupUrl); ?>" target="_blank" rel="noopener"><?= $escape($signupText); ?></a>
+        <a class="footer-signup" href="<?= $escape($signupUrl); ?>" target="_blank" rel="noopener" aria-label="<?= $escape($signupText . ' ' . $this->translate('to the newsletter (opens a form in a new tab)')); ?>"><?= $escape($signupText); ?></a>
         <?php endif; ?>
       </div>
 
