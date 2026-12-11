@@ -12,6 +12,10 @@ $stories-wide: 1120px;
 $story-gutter: 48px;
 $story-gutter-mobile: 16px;
 $story-mobile: 600px;
+// Corner rounding used elsewhere in the theme: filled buttons 2px (.btn, search buttons),
+// outlined boxes 4px (search results, sort bar).
+$story-radius-button: 2px;
+$story-radius-box: 4px;
 
 // Full-width bands (signup) break out of the layout's .container.
 @mixin story-full-bleed {
@@ -70,6 +74,7 @@ $story-mobile: 600px;
   font-weight: $weight-semibold;
   line-height: $lh-button;
   text-decoration: none;
+  border-radius: $story-radius-button;
 
   &:hover {
     background: $btn-primary-hover;
@@ -201,6 +206,7 @@ $story-mobile: 600px;
   padding: 20px;
   background: $color-search-bg;
   border: 1px solid $color-divider;
+  border-radius: $story-radius-box;
 }
 
 .story-record__image {
@@ -431,6 +437,7 @@ $story-mobile: 600px;
   gap: 16px;
   padding: 24px;
   border: 1px solid $color-divider;
+  border-radius: $story-radius-box;
   color: $color-heading !important;
   text-decoration: none;
 
