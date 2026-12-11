@@ -45,7 +45,7 @@ $totalResults = isset($totalResults) ? $totalResults : 0;
                     
                     <div class="sort-controls">
                         <!-- Sort By -->
-                        <select name="sort_by" class="sort-select sort-by">
+                        <select name="sort_by" class="sort-select sort-by" aria-label="<?php echo $this->escapeHtmlAttr($translate('Sort by')); ?>">
                             <option value="created" <?php echo isset($query['sort_by']) && $query['sort_by'] == 'created' ? 'selected' : ''; ?>>
                                 <?php echo $translate('Created'); ?>
                             </option>
@@ -55,7 +55,7 @@ $totalResults = isset($totalResults) ? $totalResults : 0;
                         </select>
                         
                         <!-- Sort Order -->
-                        <select name="sort_order" class="sort-select sort-order">
+                        <select name="sort_order" class="sort-select sort-order" aria-label="<?php echo $this->escapeHtmlAttr($translate('Sort order')); ?>">
                             <option value="asc" <?php echo isset($query['sort_order']) && $query['sort_order'] == 'asc' ? 'selected' : ''; ?>>
                                 <?php echo $translate('Ascending'); ?>
                             </option>

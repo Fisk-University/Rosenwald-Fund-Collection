@@ -85,22 +85,8 @@ body.item.resource.show {
         outline: 2px solid $color-accent;
         outline-offset: 2px;
     }
-    
-    // Skip to main content link (accessibility)
-    .skip-link {
-        position: absolute;
-        top: -40px;
-        left: 0;
-        background: $color-accent;
-        color: white;
-        padding: 8px;
-        text-decoration: none;
-        z-index: 100;
-        
-        &:focus {
-            top: 0;
-        }
-    }
+
+    // The skip link is styled site-wide in components/_a11y.scss (RWCF-771).
 }
 
 // Print styles - kept separate but still scoped

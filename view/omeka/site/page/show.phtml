@@ -37,7 +37,8 @@ if (in_array($currentSlug, $aboutSlugs)) {
 
 <?php if (in_array($currentSlug, $aboutSlugs)): ?>
   <!-- Custom layout for About-related pages -->
-  <main id="content" class="page-content container" role="main">
+  <?php // A div, not a main: the layout has the page's one <main id="content"> (RWCF-771). ?>
+  <div class="page-content container">
     <article class="page-inner">
       <header class="page-header">
         <h1 class="page-title"><?php echo $escape($page->title()); ?></h1>
@@ -56,11 +57,11 @@ if (in_array($currentSlug, $aboutSlugs)) {
 
       <?php $this->trigger('view.show.after'); ?>
     </article>
-  </main>
+  </div>
 
 <?php else: ?>
   <!-- Default rendering for homepage and other pages -->
-  <main id="content" role="main">
+  <div class="page-main">
     <?php // Lets modules add to the page (e.g. Sharing's link preview tags), as core templates do. ?>
     <?php $this->trigger('view.show.before'); ?>
     <div class="blocks">
@@ -69,5 +70,5 @@ if (in_array($currentSlug, $aboutSlugs)) {
       <?php endforeach; ?>
     </div>
     <?php $this->trigger('view.show.after'); ?>
-  </main>
+  </div>
 <?php endif; ?>

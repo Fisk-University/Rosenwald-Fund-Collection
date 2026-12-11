@@ -192,6 +192,7 @@ if ($gaMeasurementId !== '' || $gtmContainerId !== '') {
   </head>
 
   <?php echo $this->htmlElement('body'); ?>
+    <a class="skip-link" href="#content"><?php echo $this->translate('Skip to main content'); ?></a>
     <?php if ($gtmContainerId !== ''): ?>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?php echo $gtmContainerId; ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <?php endif; ?>
@@ -199,19 +200,21 @@ if ($gaMeasurementId !== '' || $gtmContainerId !== '') {
 
     <div class="sandpaper-bg">
       <div class="site-layout">
-        <header class="site-header">
+        <?php // A div, not a header: common/header has the page's one <header> (RWCF-771). ?>
+        <div class="site-header">
           <?php echo $this->partial('common/header'); ?>
-        </header>
+        </div>
 
-        <main id="content" class="site-main" role="main">
+        <main id="content" class="site-main" tabindex="-1">
           <div class="container">
             <?php echo $this->content; ?>
           </div>
         </main>
 
-        <footer class="site-footer">
+        <?php // A div, not a footer: common/footer has the page's one <footer> (RWCF-771). ?>
+        <div class="site-footer">
           <?php echo $this->partial('common/footer'); ?>
-        </footer>
+        </div>
       </div>
     </div>
   </body>
